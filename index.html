@@ -29,8 +29,6 @@
   --shadow:0 1px 2px rgba(24,20,16,.04), 0 14px 36px -10px rgba(24,20,16,.08);
   --shadow-sm:0 1px 2px rgba(24,20,16,.05);
   --radius:22px;
-  --radius-md:15px;
-  --radius-sm:11px;
   --font:"Inter","Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
   color-scheme:light;
@@ -88,6 +86,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-font-smoothing:anti
 body{
   margin:0;
   min-height:100vh;
+  display:flex;
+  flex-direction:column;
   background-color:var(--bg);
   background-image:var(--bg-glow);
   background-attachment:fixed;
@@ -96,20 +96,18 @@ body{
   padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
   transition:background-color .25s ease, color .25s ease;
 }
-.wrap{max-width:616px;margin:0 auto;padding:24px 18px 56px}
+.wrap{width:100%;max-width:640px;margin:0 auto;padding:24px 18px 28px;flex:1;display:flex;flex-direction:column}
 
 /* Header & Logo */
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:32px}
-.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);cursor:pointer;user-select:none}
-.brand-mark{width:38px;height:38px;flex:none;display:block;filter:drop-shadow(0 3px 8px rgba(232,80,44,.22));transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);cursor:pointer;user-select:none}
+.brand-mark{width:34px;height:34px;flex:none;display:block;filter:drop-shadow(0 3px 8px rgba(232,80,44,.22));transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .brand-mark .plate-top,.brand-mark .plate-bot,.brand-mark .bit{transition:transform .28s cubic-bezier(.2,.9,.3,1.2)}
 .brand:hover .brand-mark{transform:scale(1.03)}
 .brand:hover .plate-top{transform:translateY(1.6px)}
 .brand:hover .plate-bot{transform:translateY(-1.6px)}
 .brand:hover .bit{transform:scaleX(1.16) scaleY(.82);transform-origin:18px 18px}
-.brand-text{display:flex;flex-direction:column;line-height:1}
-.brand-name{font-size:21px;font-weight:800;letter-spacing:-.035em}
-.brand-tag{font-size:11px;font-weight:500;color:var(--mute);margin-top:3px;letter-spacing:.01em}
+.brand-name{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1}
 
 .hdr-right{display:flex;align-items:center;gap:10px}
 .privacy-tag{
@@ -135,60 +133,87 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 /* Hero */
 .hero{margin-bottom:24px}
 h1{font-size:clamp(28px,6.2vw,39px);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:0 0 10px}
-.sub{color:var(--mute);font-size:15.5px;margin:0;max-width:490px;line-height:1.5}
+.sub{color:var(--mute);font-size:15.5px;margin:0;max-width:500px;line-height:1.5}
 
 /* Main Card */
 .card{
   background:var(--card);
   border:1px solid var(--line);
   border-radius:var(--radius);
-  padding:22px;
+  padding:18px;
   box-shadow:var(--shadow);
   transition:background-color .25s ease, border-color .25s ease;
 }
-@media (max-width:480px){.card{padding:16px;border-radius:19px}}
+@media (max-width:480px){.card{padding:14px;border-radius:19px}}
 
-/* Drop Zone */
+/* Clean Upload Drop Zone (reference-matched) */
 .drop{
   position:relative;
   border:1.5px dashed var(--line-2);
   border-radius:16px;
-  padding:38px 20px 28px;
+  padding:46px 24px 36px;
   text-align:center;
   cursor:pointer;
   background:var(--card-2);
   transition:border-color .2s, background-color .2s, transform .2s;
 }
 .drop:hover,.drop.on{border-color:var(--acc);background:var(--soft)}
-.drop.on{transform:scale(1.005)}
-.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
-.drop-icon{
-  width:56px;height:56px;margin:0 auto 14px;border-radius:16px;
-  background:var(--card);border:1px solid var(--line);
-  display:grid;place-items:center;color:var(--acc);
+.drop.on{transform:scale(1.004)}
+.drop-info-btn{
+  position:absolute;top:14px;right:14px;
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--mute);
+  display:grid;place-items:center;cursor:pointer;padding:0;
   box-shadow:var(--shadow-sm);
-  transition:transform .25s cubic-bezier(.2,.9,.3,1.2), border-color .2s;
+  transition:border-color .18s, color .18s, background-color .18s, transform .15s;
 }
-.drop:hover .drop-icon,.drop.on .drop-icon{transform:translateY(-2px) scale(1.04);border-color:var(--acc)}
-.drop-icon svg{width:28px;height:28px}
-.drop-title{display:block;font-size:17.5px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
-.drop-sub{display:block;font-size:13.5px;color:var(--mute)}
-.drop-sub b{color:var(--acc);font-weight:600}
+.drop-info-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drop-info-btn:hover{border-color:var(--acc);color:var(--acc);background:var(--soft);transform:scale(1.05)}
+.drop-info-btn:active{transform:scale(.95)}
 
-.caps{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
-  margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
-  text-align:left;
+.drop-icon{
+  width:52px;height:52px;margin:0 auto 18px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--ink);
+  box-shadow:0 2px 8px rgba(24,20,16,.05);
+  transition:transform .25s cubic-bezier(.2,.9,.3,1.2), border-color .2s, color .2s;
 }
-@media (max-width:520px){.caps{grid-template-columns:1fr;gap:10px}}
-.cap{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line)}
-.cap-ico{
-  width:28px;height:28px;border-radius:8px;flex:none;
-  display:grid;place-items:center;background:var(--soft);color:var(--acc);
+.drop:hover .drop-icon,.drop.on .drop-icon{transform:translateY(-2px);border-color:var(--acc);color:var(--acc)}
+.drop-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.drop-title{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px;color:var(--ink)}
+.drop-sub{display:block;font-size:14px;color:var(--mute);margin-bottom:24px}
+
+.drop-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.act-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:11px;font:inherit;font-size:14px;font-weight:600;
+  cursor:pointer;transition:transform .15s, background-color .18s, border-color .18s, color .18s, opacity .18s;
 }
-.cap-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cap-t{font-size:12.5px;font-weight:700;line-height:1.25;color:var(--ink)}
-.cap-d{font-size:11.5px;color:var(--mute);line-height:1.35;margin-top:2px}
+.act-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act-btn.primary{
+  background:var(--ink);color:var(--bg);border:1px solid var(--ink);
+  box-shadow:0 2px 8px rgba(24,20,16,.14);
+}
+.act-btn.primary:hover{opacity:.88;transform:translateY(-1px)}
+.act-btn.secondary{
+  background:var(--card);color:var(--ink);border:1px solid var(--line-2);
+  box-shadow:var(--shadow-sm);
+}
+.act-btn.secondary:hover{border-color:var(--ink-2);background:var(--card-2);transform:translateY(-1px)}
+.act-btn:active{transform:scale(.97)}
+
+.drop-foot{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.01em;
+}
+.drop-foot-link{
+  border:0;background:transparent;padding:2px 6px;border-radius:6px;
+  font-family:var(--mono);font-size:12px;color:var(--mute);
+  cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2);
+  transition:color .18s, background-color .18s;
+}
+.drop-foot-link:hover{color:var(--acc);background:var(--soft);text-decoration-color:var(--acc)}
 
 .hide{display:none!important}
 .num{font-variant-numeric:tabular-nums}
@@ -311,9 +336,6 @@ h1{font-size:clamp(28px,6.2vw,39px);font-weight:800;line-height:1.08;letter-spac
 }
 .switch input:checked + .track{background:var(--acc)}
 .switch input:checked + .track::after{transform:translateX(16px)}
-.range-wrap{display:flex;align-items:center;gap:10px;flex:1;max-width:210px}
-.range-wrap input[type="range"]{flex:1;accent-color:var(--acc);cursor:pointer}
-.range-val{font-size:12.5px;font-weight:700;color:var(--acc);min-width:34px;text-align:right}
 
 /* Buttons */
 .btn{
@@ -321,7 +343,7 @@ h1{font-size:clamp(28px,6.2vw,39px);font-weight:800;line-height:1.08;letter-spac
   background:var(--acc);color:var(--acc-ink);
   font:inherit;font-weight:700;font-size:15.5px;letter-spacing:-.01em;
   cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  text-decoration:none;transition:background-color .18s, transform .15s, filter .18s, opacity .18s;
+  text-decoration:none;transition:background-color .18s, transform .15s, opacity .18s;
   box-shadow:0 4px 14px -4px rgba(232,80,44,.42);
 }
 .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -379,9 +401,7 @@ h1{font-size:clamp(28px,6.2vw,39px);font-weight:800;line-height:1.08;letter-spac
   border:1px solid var(--line);
   user-select:none;touch-action:none;cursor:ew-resize;
 }
-.split-wrap img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;
-}
+.split-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .split-before{clip-path:inset(0 50% 0 0)}
 .split-line{
   position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;
@@ -406,35 +426,83 @@ h1{font-size:clamp(28px,6.2vw,39px);font-weight:800;line-height:1.08;letter-spac
 
 /* Batch Results List */
 .bres-list{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;margin-bottom:16px;text-align:left}
-.bres-row{
-  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
-  background:var(--card-2);border:1px solid var(--line);
-}
+.bres-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}
 .bres-info{flex:1;min-width:0}
 .bres-name{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bres-meta{font-size:12px;color:var(--mute);margin-top:2px}
 .bres-pct{font-size:12.5px;font-weight:800;color:var(--ok);flex:none}
-.bres-dl{
-  padding:6px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);
-  color:var(--ink);font-size:12px;font-weight:600;text-decoration:none;flex:none;
-}
+.bres-dl{padding:6px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-size:12px;font-weight:600;text-decoration:none;flex:none}
 .bres-dl:hover{border-color:var(--acc);color:var(--acc);background:var(--soft)}
 
-/* Toast Alert */
-.toast{
-  margin-top:14px;padding:11px 14px;border-radius:12px;
-  background:var(--warn-soft);color:var(--warn);font-size:13px;font-weight:500;
-  border:1px solid rgba(180,83,9,.2);text-align:left;
-}
+/* Toast */
+.toast{margin-top:14px;padding:11px 14px;border-radius:12px;background:var(--warn-soft);color:var(--warn);font-size:13px;font-weight:500;border:1px solid rgba(180,83,9,.2);text-align:left}
 
-footer{margin-top:22px;text-align:center;color:var(--mute);font-size:12.5px;line-height:1.55}
-footer span{opacity:.7}
+/* Supported Formats Modal */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(16,14,12,.52);backdrop-filter:blur(4px);
+  display:grid;place-items:center;padding:18px;
+}
+.modal{
+  width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.32);
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.modal-head h2{margin:0;font-size:17.5px;font-weight:700;letter-spacing:-.02em}
+.modal-close{
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card-2);
+  color:var(--mute);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;
+}
+.modal-close:hover{border-color:var(--acc);color:var(--acc);background:var(--soft)}
+.fmt-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.fmt-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:13px;background:var(--card-2);border:1px solid var(--line)}
+.fmt-ico{width:32px;height:32px;border-radius:9px;background:var(--soft);color:var(--acc);display:grid;place-items:center;flex:none}
+.fmt-ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fmt-item h3{margin:0 0 2px;font-size:13.5px;font-weight:700}
+.fmt-exts{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-bottom:3px}
+.fmt-item p{margin:0;font-size:12.5px;color:var(--mute);line-height:1.4}
+.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.modal-foot a{color:var(--acc);font-weight:600;text-decoration:none}
+.modal-foot a:hover{text-decoration:underline}
+
+/* Clean Relevant Footer */
+.site-footer{
+  margin-top:auto;
+  padding-top:44px;
+}
+.footer-card{
+  border-top:1px solid var(--line);
+  padding:22px 2px 10px;
+}
+.footer-top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.footer-nav{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.footer-nav a{
+  font-size:13.5px;font-weight:500;color:var(--mute);text-decoration:none;
+  transition:color .18s;
+}
+.footer-nav a:hover{color:var(--ink)}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-top:14px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--mute);
+}
+.footer-bottom a{
+  color:var(--ink-2);font-weight:600;text-decoration:none;
+  border-bottom:1px solid var(--line-2);padding-bottom:1px;
+  transition:color .18s, border-color .18s;
+}
+.footer-bottom a:hover{color:var(--acc);border-color:var(--acc)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand" id="brandHome" title="Pinch — Back to start">
+    <a class="brand" id="brandHome" href="./" title="Pinch — Back to start">
       <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
         <rect width="36" height="36" rx="10.5" fill="var(--acc)"/>
         <g class="plate-top">
@@ -450,11 +518,8 @@ footer span{opacity:.7}
           <path d="M18 30.8v-5.4M14.7 27.9L18 24.6l3.3 3.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
       </svg>
-      <div class="brand-text">
-        <span class="brand-name">Pinch</span>
-        <span class="brand-tag">Smart file compressor</span>
-      </div>
-    </div>
+      <span class="brand-name">Pinch</span>
+    </a>
     <div class="hdr-right">
       <div class="privacy-tag" title="All compression runs locally in your browser. Zero uploads.">
         <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -472,40 +537,46 @@ footer span{opacity:.7}
   <main class="card">
     <!-- STEP 1: DROP / PICK -->
     <div id="s1">
-      <div class="drop" id="drop">
+      <div class="drop" id="drop" role="region" aria-label="File upload area">
+        <button type="button" class="drop-info-btn" id="infoBtn" aria-label="View supported formats" title="Supported formats">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </button>
+
         <div class="drop-icon" aria-hidden="true">
-          <svg viewBox="0 0 36 36">
-            <path d="M18 4.5v7.5M13.5 8.2L18 12.6l4.5-4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="6" y="14" width="24" height="3" rx="1.5" fill="currentColor"/>
-            <rect x="12" y="19" width="12" height="3" rx="1.5" fill="currentColor" opacity=".45"/>
-            <rect x="6" y="24" width="24" height="3" rx="1.5" fill="currentColor"/>
-            <path d="M18 33.5V29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <svg viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
           </svg>
         </div>
-        <span class="drop-title">Drop files here to shrink</span>
-        <span class="drop-sub">or <b>browse your device</b> · single file or batch</span>
-        <input type="file" id="inp" multiple accept="image/*,video/*,.pdf,.docx,.pptx,.xlsx,.odt,.odp,.ods,.epub,.svg,.html,.htm,.xml,.json,.csv,.txt,.md">
-        <div class="caps">
-          <div class="cap">
-            <div class="cap-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
-            <div><div class="cap-t">Images</div><div class="cap-d">JPG, PNG (8-bit), WebP, AVIF, SVG</div></div>
-          </div>
-          <div class="cap">
-            <div class="cap-ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg></div>
-            <div><div class="cap-t">Videos</div><div class="cap-d">MP4, WebM, MOV, MKV with audio</div></div>
-          </div>
-          <div class="cap">
-            <div class="cap-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
-            <div><div class="cap-t">Documents</div><div class="cap-d">PDF, DOCX, PPTX, XLSX, EPUB, HTML</div></div>
-          </div>
+
+        <span class="drop-title">Drop files here, or choose from your device</span>
+        <span class="drop-sub">Works with photos, videos, PDFs, Office documents, and more</span>
+
+        <div class="drop-actions">
+          <button type="button" class="act-btn primary" id="chooseBtn">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Choose files</span>
+          </button>
+          <button type="button" class="act-btn secondary" id="pasteBtn">
+            <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+            <span>Paste file</span>
+          </button>
         </div>
+
+        <div class="drop-foot">
+          <span>Images · Videos · Documents</span>
+          <span>·</span>
+          <button type="button" class="drop-foot-link" id="infoLink">Supported formats</button>
+        </div>
+
+        <input type="file" id="inp" multiple class="hide" accept="image/*,video/*,.pdf,.docx,.pptx,.xlsx,.odt,.odp,.ods,.epub,.svg,.html,.htm,.xml,.json,.csv,.txt,.md">
       </div>
       <div id="s1Toast" class="toast hide"></div>
     </div>
 
     <!-- STEP 2: CONFIGURE -->
     <div id="s2" class="hide">
-      <!-- Single file header -->
       <div id="singleHead" class="file-head">
         <div class="thumb-wrap">
           <img id="thumbImg" class="hide" alt="">
@@ -522,7 +593,6 @@ footer span{opacity:.7}
         </div>
       </div>
 
-      <!-- Batch file list -->
       <div id="batchHead" class="hide">
         <div class="batch-bar">
           <span id="batchSummary" class="num"></span>
@@ -559,7 +629,6 @@ footer span{opacity:.7}
       </div>
       <p class="hint" id="hint"></p>
 
-      <!-- Fine-tune options -->
       <button type="button" class="adv-toggle" id="advToggle" aria-expanded="false">
         <span>Fine-tune options</span>
         <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
@@ -602,7 +671,6 @@ footer span{opacity:.7}
 
     <!-- STEP 4: RESULTS -->
     <div id="s4" class="hide res">
-      <!-- Image before/after interactive slider -->
       <div class="split-wrap hide" id="splitWrap" title="Drag to compare original vs compressed">
         <img id="splitAfter" alt="Compressed image">
         <img id="splitBefore" class="split-before" alt="Original image">
@@ -614,7 +682,6 @@ footer span{opacity:.7}
         <span class="split-lbl r">Pinched</span>
       </div>
 
-      <!-- Video preview -->
       <video class="rvid hide" id="rvid" controls muted playsinline></video>
 
       <div class="res-hero">
@@ -629,8 +696,6 @@ footer span{opacity:.7}
 
       <div class="res-warn hide" id="resWarn"></div>
       <div class="res-details hide" id="resDetails"></div>
-
-      <!-- Batch results list -->
       <div class="bres-list hide" id="bresList"></div>
 
       <a class="btn" id="dlBtn" download>
@@ -644,21 +709,72 @@ footer span{opacity:.7}
     </div>
   </main>
 
-  <footer>
-    Processed privately in your browser using native streams &amp; codecs. <span>PDFs &amp; Office docs keep 100% crisp text, fonts &amp; vectors intact.</span>
+  <footer class="site-footer">
+    <div class="footer-card">
+      <div class="footer-top">
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="how-it-works.html">How it works</a>
+          <a href="formats.html">Supported formats</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="https://github.com/kanyinsolaogunwale/pinch" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="yr"></span> Pinch · Zero uploads, runs locally</span>
+        <span>Built by <a id="portfolioLink" href="https://github.com/kanyinsolaogunwale" target="_blank" rel="noopener noreferrer">Kanyinsola Ogunwale</a></span>
+      </div>
+    </div>
   </footer>
+</div>
+
+<!-- Supported Formats Info Modal -->
+<div class="modal-backdrop hide" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="infoModalTitle">Supported formats</h2>
+      <button type="button" class="modal-close" id="closeModal" aria-label="Close">×</button>
+    </div>
+    <div class="fmt-list">
+      <div class="fmt-item">
+        <div class="fmt-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <div>
+          <h3>Images</h3>
+          <div class="fmt-exts">JPG · PNG (8-bit) · WebP · AVIF · SVG · BMP · GIF</div>
+          <p>Progressive downscaling, crispness sharpening, palette-indexed PNG, and interactive before/after comparison.</p>
+        </div>
+      </div>
+      <div class="fmt-item">
+        <div class="fmt-ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg></div>
+        <div>
+          <h3>Videos</h3>
+          <div class="fmt-exts">MP4 · WebM · MOV · MKV</div>
+          <p>Co-optimized resolution, frame rate, and bitrate with silent audio capture or optional audio removal.</p>
+        </div>
+      </div>
+      <div class="fmt-item">
+        <div class="fmt-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div>
+          <h3>Documents</h3>
+          <div class="fmt-exts">PDF · DOCX · PPTX · XLSX · ODT · ODP · ODS · EPUB · HTML · JSON · XML</div>
+          <p>Optimizes embedded images &amp; streams while keeping 100% of text, fonts, vectors, slides, and formulas intact.</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span>Single files or multi-file batches (.zip)</span>
+      <a href="formats.html">Full format guide →</a>
+    </div>
+  </div>
 </div>
 
 <script>
 (() => {
 'use strict';
 
-/* ============================================================================
- * 1. UTILITIES & BINARY HELPERS (CRC32, Deflate/Inflate, Formatting)
- * ========================================================================== */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const root = document.documentElement;
+$('#yr').textContent = String(new Date().getFullYear());
 
 const fmtBytes = b => {
   if (!Number.isFinite(b) || b < 0) return '0 B';
@@ -734,12 +850,8 @@ function bytesToLatin1(bytes, start = 0, end = bytes.length) {
   return out;
 }
 
-/* ============================================================================
- * 2. PURE-JS 8-BIT INDEXED PNG ENCODER (Median-Cut + Dithering + Adaptive Filter)
- * ========================================================================== */
 async function encodeIndexedPNG(rgba, width, height, maxColors = 192, ditherStrength = 0.65) {
   const pixelCount = width * height;
-  // Step 1: Check if image has <= maxColors exact unique colors (lossless fit!)
   const exactMap = new Map();
   let exactOverflow = false;
   let hasTransparent = false;
@@ -748,10 +860,7 @@ async function encodeIndexedPNG(rgba, width, height, maxColors = 192, ditherStre
     if (a < 8) { hasTransparent = true; continue; }
     const key = ((r << 24) | (g << 16) | (b << 8) | a) >>> 0;
     if (!exactMap.has(key)) {
-      if (exactMap.size >= (hasTransparent ? maxColors - 1 : maxColors)) {
-        exactOverflow = true;
-        break;
-      }
+      if (exactMap.size >= (hasTransparent ? maxColors - 1 : maxColors)) { exactOverflow = true; break; }
       exactMap.set(key, [r, g, b, a]);
     }
   }
@@ -763,7 +872,6 @@ async function encodeIndexedPNG(rgba, width, height, maxColors = 192, ditherStre
     if (hasTransparent) palette.push([0, 0, 0, 0]);
     for (const c of exactMap.values()) palette.push(c);
   } else {
-    // Sample pixels for Median-Cut quantization
     const stride = Math.max(1, Math.floor(pixelCount / 45000));
     const samples = [];
     for (let p = 0; p < pixelCount; p += stride) {
@@ -791,18 +899,11 @@ async function encodeIndexedPNG(rgba, width, height, maxColors = 192, ditherStre
             if (c[2] < minB) minB = c[2]; if (c[2] > maxB) maxB = c[2];
             if (c[3] < minA) minA = c[3]; if (c[3] > maxA) maxA = c[3];
           }
-          const dR = (maxR - minR) * 1.15;
-          const dG = (maxG - minG) * 1.35;
-          const dB = (maxB - minB) * 0.95;
-          const dA = (maxA - minA) * 1.4;
+          const dR = (maxR - minR) * 1.15, dG = (maxG - minG) * 1.35, dB = (maxB - minB) * 0.95, dA = (maxA - minA) * 1.4;
           const maxRange = Math.max(dR, dG, dB, dA);
           if (maxRange <= 1) continue;
           const score = maxRange * Math.pow(box.length, 0.35);
-          if (score > bestScore) {
-            bestScore = score;
-            bestIdx = bi;
-            bestCh = maxRange === dG ? 1 : maxRange === dR ? 0 : maxRange === dA ? 3 : 2;
-          }
+          if (score > bestScore) { bestScore = score; bestIdx = bi; bestCh = maxRange === dG ? 1 : maxRange === dR ? 0 : maxRange === dA ? 3 : 2; }
         }
         if (bestIdx === -1) break;
         const box = boxes.splice(bestIdx, 1)[0];
@@ -812,16 +913,13 @@ async function encodeIndexedPNG(rgba, width, height, maxColors = 192, ditherStre
       }
       for (const box of boxes) {
         let sr = 0, sg = 0, sb = 0, sa = 0;
-        for (let j = 0; j < box.length; j++) {
-          sr += box[j][0]; sg += box[j][1]; sb += box[j][2]; sa += box[j][3];
-        }
+        for (let j = 0; j < box.length; j++) { sr += box[j][0]; sg += box[j][1]; sb += box[j][2]; sa += box[j][3]; }
         const n = box.length;
         palette.push([Math.round(sr / n), Math.round(sg / n), Math.round(sb / n), Math.round(sa / n)]);
       }
     }
   }
 
-  // Sort palette so transparent entries come first (keeps tRNS chunk tiny!)
   palette.sort((a, b) => a[3] - b[3]);
   const palLen = palette.length;
   const palR = new Uint8Array(palLen), palG = new Uint8Array(palLen), palB = new Uint8Array(palLen), palA = new Uint8Array(palLen);
@@ -831,7 +929,6 @@ async function encodeIndexedPNG(rgba, width, height, maxColors = 192, ditherStre
     if (palA[i] < 255) lastAlphaIdx = i;
   }
 
-  // Step 2: Map pixels to palette indices (with optional Floyd-Steinberg dithering)
   const indices = new Uint8Array(pixelCount);
   const nearestCache = new Map();
   const findNearest = (r, g, b, a) => {
@@ -850,22 +947,14 @@ async function encodeIndexedPNG(rgba, width, height, maxColors = 192, ditherStre
   };
 
   if (losslessPalette || ditherStrength <= 0) {
-    for (let p = 0; p < pixelCount; p++) {
-      const i = p * 4;
-      indices[p] = findNearest(rgba[i], rgba[i + 1], rgba[i + 2], rgba[i + 3]);
-    }
+    for (let p = 0; p < pixelCount; p++) { const i = p * 4; indices[p] = findNearest(rgba[i], rgba[i + 1], rgba[i + 2], rgba[i + 3]); }
   } else {
-    // Error-diffusion dithering with clamping to keep gradients smooth & clean
-    const errCurr = new Float32Array((width + 2) * 4);
-    const errNext = new Float32Array((width + 2) * 4);
+    const errCurr = new Float32Array((width + 2) * 4), errNext = new Float32Array((width + 2) * 4);
     const k7 = (7 / 16) * ditherStrength, k3 = (3 / 16) * ditherStrength, k5 = (5 / 16) * ditherStrength, k1 = (1 / 16) * ditherStrength;
     for (let y = 0; y < height; y++) {
       errNext.fill(0);
       for (let x = 0; x < width; x++) {
-        const p = y * width + x;
-        const i = p * 4;
-        const ei = (x + 1) * 4;
-        const oa = rgba[i + 3];
+        const p = y * width + x, i = p * 4, ei = (x + 1) * 4, oa = rgba[i + 3];
         if (oa < 8 && palA[0] === 0) { indices[p] = 0; continue; }
         const r = Math.max(0, Math.min(255, rgba[i] + errCurr[ei]));
         const g = Math.max(0, Math.min(255, rgba[i + 1] + errCurr[ei + 1]));
@@ -873,13 +962,9 @@ async function encodeIndexedPNG(rgba, width, height, maxColors = 192, ditherStre
         const a = Math.max(0, Math.min(255, oa + errCurr[ei + 3]));
         const idx = findNearest(r, g, b, a);
         indices[p] = idx;
-        const dr = Math.max(-48, Math.min(48, r - palR[idx]));
-        const dg = Math.max(-48, Math.min(48, g - palG[idx]));
-        const db = Math.max(-48, Math.min(48, b - palB[idx]));
-        const da = Math.max(-32, Math.min(32, a - palA[idx]));
-        const nR = ei + 4;
+        const dr = Math.max(-48, Math.min(48, r - palR[idx])), dg = Math.max(-48, Math.min(48, g - palG[idx])), db = Math.max(-48, Math.min(48, b - palB[idx])), da = Math.max(-32, Math.min(32, a - palA[idx]));
+        const nR = ei + 4, bL = ei - 4;
         errCurr[nR] += dr * k7; errCurr[nR + 1] += dg * k7; errCurr[nR + 2] += db * k7; errCurr[nR + 3] += da * k7;
-        const bL = ei - 4;
         errNext[bL] += dr * k3; errNext[bL + 1] += dg * k3; errNext[bL + 2] += db * k3; errNext[bL + 3] += da * k3;
         errNext[ei] += dr * k5; errNext[ei + 1] += dg * k5; errNext[ei + 2] += db * k5; errNext[ei + 3] += da * k5;
         errNext[nR] += dr * k1; errNext[nR + 1] += dg * k1; errNext[nR + 2] += db * k1; errNext[nR + 3] += da * k1;
@@ -888,24 +973,15 @@ async function encodeIndexedPNG(rgba, width, height, maxColors = 192, ditherStre
     }
   }
 
-  // Step 3: Build PNG scanlines (filter 0 None works best for indexed palettes, test Up/Sub only if better)
   const stride = width + 1;
   const raw = new Uint8Array(height * stride);
   for (let y = 0; y < height; y++) {
-    const rowOff = y * stride;
-    const srcOff = y * width;
-    // Compare filter 0 (None) vs filter 2 (Up) heuristic on runs
-    let runs0 = 0, runs2 = 0;
-    let prev0 = -1, prev2 = -1;
+    const rowOff = y * stride, srcOff = y * width;
+    let runs0 = 0, runs2 = 0, prev0 = -1, prev2 = -1;
     for (let x = 0; x < width; x++) {
       const v = indices[srcOff + x];
-      if (v === prev0) runs0++;
-      prev0 = v;
-      if (y > 0) {
-        const u = (v - indices[srcOff - width + x]) & 0xFF;
-        if (u === prev2) runs2++;
-        prev2 = u;
-      }
+      if (v === prev0) runs0++; prev0 = v;
+      if (y > 0) { const u = (v - indices[srcOff - width + x]) & 0xFF; if (u === prev2) runs2++; prev2 = u; }
     }
     if (y > 0 && runs2 > runs0 + 4) {
       raw[rowOff] = 2;
@@ -917,8 +993,6 @@ async function encodeIndexedPNG(rgba, width, height, maxColors = 192, ditherStre
   }
 
   const idatData = await deflateZlib(raw);
-
-  // Step 4: Assemble PNG chunks
   function makeChunk(type, data) {
     const out = new Uint8Array(12 + data.byteLength);
     const dv = new DataView(out.buffer);
@@ -929,64 +1003,37 @@ async function encodeIndexedPNG(rgba, width, height, maxColors = 192, ditherStre
     return out;
   }
 
-  const ihdr = new Uint8Array(13);
-  const ihdv = new DataView(ihdr.buffer);
-  ihdv.setUint32(0, width, false);
-  ihdv.setUint32(4, height, false);
-  ihdr[8] = 8; // bit depth
-  ihdr[9] = 3; // indexed color
-  ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
+  const ihdr = new Uint8Array(13), ihdv = new DataView(ihdr.buffer);
+  ihdv.setUint32(0, width, false); ihdv.setUint32(4, height, false);
+  ihdr[8] = 8; ihdr[9] = 3; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
 
   const plte = new Uint8Array(palLen * 3);
-  for (let i = 0; i < palLen; i++) {
-    plte[i * 3] = palR[i]; plte[i * 3 + 1] = palG[i]; plte[i * 3 + 2] = palB[i];
-  }
+  for (let i = 0; i < palLen; i++) { plte[i * 3] = palR[i]; plte[i * 3 + 1] = palG[i]; plte[i * 3 + 2] = palB[i]; }
 
-  const chunks = [
-    new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]),
-    makeChunk('IHDR', ihdr),
-    makeChunk('PLTE', plte)
-  ];
-  if (lastAlphaIdx >= 0) {
-    chunks.push(makeChunk('tRNS', palA.subarray(0, lastAlphaIdx + 1)));
-  }
-  chunks.push(makeChunk('IDAT', idatData));
-  chunks.push(makeChunk('IEND', new Uint8Array(0)));
+  const chunks = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), makeChunk('IHDR', ihdr), makeChunk('PLTE', plte)];
+  if (lastAlphaIdx >= 0) chunks.push(makeChunk('tRNS', palA.subarray(0, lastAlphaIdx + 1)));
+  chunks.push(makeChunk('IDAT', idatData), makeChunk('IEND', new Uint8Array(0)));
   return new Blob(chunks, { type: 'image/png' });
 }
 
-/* ============================================================================
- * 3. PURE-JS ZIP READER & WRITER (DOCX, PPTX, XLSX, ODT, ODP, ODS, EPUB, Batch)
- * ========================================================================== */
 function readZipDirectory(bytes) {
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  // Locate End of Central Directory (0x06054b50)
   const minPos = Math.max(0, bytes.length - 65557);
   let eocd = -1;
-  for (let i = bytes.length - 22; i >= minPos; i--) {
-    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-  }
+  for (let i = bytes.length - 22; i >= minPos; i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
   if (eocd < 0) throw new Error('Invalid or corrupted ZIP container.');
   const totalEntries = dv.getUint16(eocd + 10, true);
   const cdOffset = dv.getUint32(eocd + 16, true);
-  if (totalEntries === 0xFFFF || cdOffset === 0xFFFFFFFF) {
-    throw new Error('ZIP64 archives larger than 4 GB are not supported in browser.');
-  }
+  if (totalEntries === 0xFFFF || cdOffset === 0xFFFFFFFF) throw new Error('ZIP64 archives larger than 4 GB are not supported in browser.');
 
   const entries = [];
   let pos = cdOffset;
   for (let i = 0; i < totalEntries; i++) {
     if (pos + 46 > bytes.length || dv.getUint32(pos, true) !== 0x02014b50) break;
-    const flags = dv.getUint16(pos + 8, true);
-    const method = dv.getUint16(pos + 10, true);
-    const modTime = dv.getUint16(pos + 12, true);
-    const modDate = dv.getUint16(pos + 14, true);
-    const crc = dv.getUint32(pos + 16, true);
-    const compSize = dv.getUint32(pos + 20, true);
-    const uncompSize = dv.getUint32(pos + 24, true);
-    const nameLen = dv.getUint16(pos + 28, true);
-    const extraLen = dv.getUint16(pos + 30, true);
-    const commentLen = dv.getUint16(pos + 32, true);
+    const flags = dv.getUint16(pos + 8, true), method = dv.getUint16(pos + 10, true);
+    const modTime = dv.getUint16(pos + 12, true), modDate = dv.getUint16(pos + 14, true);
+    const crc = dv.getUint32(pos + 16, true), compSize = dv.getUint32(pos + 20, true), uncompSize = dv.getUint32(pos + 24, true);
+    const nameLen = dv.getUint16(pos + 28, true), extraLen = dv.getUint16(pos + 30, true), commentLen = dv.getUint16(pos + 32, true);
     const localOffset = dv.getUint32(pos + 42, true);
     const name = td.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
     entries.push({ name, flags, method, modTime, modDate, crc, compSize, uncompSize, localOffset });
@@ -999,8 +1046,7 @@ async function extractZipEntry(bytes, entry) {
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const off = entry.localOffset;
   if (dv.getUint32(off, true) !== 0x04034b50) throw new Error('Corrupted ZIP entry: ' + entry.name);
-  const nameLen = dv.getUint16(off + 26, true);
-  const extraLen = dv.getUint16(off + 28, true);
+  const nameLen = dv.getUint16(off + 26, true), extraLen = dv.getUint16(off + 28, true);
   const dataStart = off + 30 + nameLen + extraLen;
   const compData = bytes.subarray(dataStart, dataStart + entry.compSize);
   if (entry.method === 0) return compData.slice();
@@ -1009,142 +1055,74 @@ async function extractZipEntry(bytes, entry) {
 }
 
 async function buildZip(items) {
-  // items: [{ name, data: Uint8Array, storeOnly?: boolean, modTime?, modDate? }]
-  const localParts = [];
-  const cdParts = [];
+  const localParts = [], cdParts = [];
   let offset = 0;
   const now = new Date();
   const defTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
   const defDate = (((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
 
   for (const item of items) {
-    const nameBytes = te.encode(item.name);
-    const raw = item.data;
-    const crc = crc32(raw);
-    let comp = raw;
-    let method = 0;
+    const nameBytes = te.encode(item.name), raw = item.data, crc = crc32(raw);
+    let comp = raw, method = 0;
     if (!item.storeOnly && raw.byteLength > 32) {
       const deflated = await deflateRaw(raw);
-      if (deflated.byteLength < raw.byteLength) {
-        comp = deflated;
-        method = 8;
-      }
+      if (deflated.byteLength < raw.byteLength) { comp = deflated; method = 8; }
     }
-    const mTime = item.modTime ?? defTime;
-    const mDate = item.modDate ?? defDate;
+    const mTime = item.modTime ?? defTime, mDate = item.modDate ?? defDate;
 
-    const lfh = new Uint8Array(30 + nameBytes.length);
-    const ldv = new DataView(lfh.buffer);
-    ldv.setUint32(0, 0x04034b50, true);
-    ldv.setUint16(4, 20, true);
-    ldv.setUint16(6, 0x0800, true); // UTF-8
-    ldv.setUint16(8, method, true);
-    ldv.setUint16(10, mTime, true);
-    ldv.setUint16(12, mDate, true);
-    ldv.setUint32(14, crc, true);
-    ldv.setUint32(18, comp.byteLength, true);
-    ldv.setUint32(22, raw.byteLength, true);
-    ldv.setUint16(26, nameBytes.length, true);
-    ldv.setUint16(28, 0, true);
+    const lfh = new Uint8Array(30 + nameBytes.length), ldv = new DataView(lfh.buffer);
+    ldv.setUint32(0, 0x04034b50, true); ldv.setUint16(4, 20, true); ldv.setUint16(6, 0x0800, true);
+    ldv.setUint16(8, method, true); ldv.setUint16(10, mTime, true); ldv.setUint16(12, mDate, true);
+    ldv.setUint32(14, crc, true); ldv.setUint32(18, comp.byteLength, true); ldv.setUint32(22, raw.byteLength, true);
+    ldv.setUint16(26, nameBytes.length, true); ldv.setUint16(28, 0, true);
     lfh.set(nameBytes, 30);
-
     localParts.push(lfh, comp);
 
-    const cdh = new Uint8Array(46 + nameBytes.length);
-    const cdv = new DataView(cdh.buffer);
-    cdv.setUint32(0, 0x02014b50, true);
-    cdv.setUint16(4, 20, true);
-    cdv.setUint16(6, 20, true);
-    cdv.setUint16(8, 0x0800, true);
-    cdv.setUint16(10, method, true);
-    cdv.setUint16(12, mTime, true);
-    cdv.setUint16(14, mDate, true);
-    cdv.setUint32(16, crc, true);
-    cdv.setUint32(20, comp.byteLength, true);
-    cdv.setUint32(24, raw.byteLength, true);
-    cdv.setUint16(28, nameBytes.length, true);
-    cdv.setUint16(30, 0, true);
-    cdv.setUint16(32, 0, true);
-    cdv.setUint16(34, 0, true);
-    cdv.setUint16(36, 0, true);
-    cdv.setUint32(38, 0, true);
+    const cdh = new Uint8Array(46 + nameBytes.length), cdv = new DataView(cdh.buffer);
+    cdv.setUint32(0, 0x02014b50, true); cdv.setUint16(4, 20, true); cdv.setUint16(6, 20, true);
+    cdv.setUint16(8, 0x0800, true); cdv.setUint16(10, method, true); cdv.setUint16(12, mTime, true);
+    cdv.setUint16(14, mDate, true); cdv.setUint32(16, crc, true); cdv.setUint32(20, comp.byteLength, true);
+    cdv.setUint32(24, raw.byteLength, true); cdv.setUint16(28, nameBytes.length, true);
     cdv.setUint32(42, offset, true);
     cdh.set(nameBytes, 46);
     cdParts.push(cdh);
-
     offset += lfh.byteLength + comp.byteLength;
   }
 
-  let cdSize = 0;
-  for (const p of cdParts) cdSize += p.byteLength;
-  const eocd = new Uint8Array(22);
-  const edv = new DataView(eocd.buffer);
-  edv.setUint32(0, 0x06054b50, true);
-  edv.setUint16(4, 0, true);
-  edv.setUint16(6, 0, true);
-  edv.setUint16(8, items.length, true);
-  edv.setUint16(10, items.length, true);
-  edv.setUint32(12, cdSize, true);
-  edv.setUint32(16, offset, true);
-  edv.setUint16(20, 0, true);
-
+  let cdSize = 0; for (const p of cdParts) cdSize += p.byteLength;
+  const eocd = new Uint8Array(22), edv = new DataView(eocd.buffer);
+  edv.setUint32(0, 0x06054b50, true); edv.setUint16(8, items.length, true); edv.setUint16(10, items.length, true);
+  edv.setUint32(12, cdSize, true); edv.setUint32(16, offset, true);
   return concatBytes([...localParts, ...cdParts, eocd]);
 }
 
-/* ============================================================================
- * 4. HIGH-QUALITY IMAGE ENGINE (Multi-Step Resize, Unsharp Mask, WebP/AVIF/JPG/8-bit PNG)
- * ========================================================================== */
 async function decodeImageSource(blobOrFile) {
-  try {
-    return await createImageBitmap(blobOrFile);
-  } catch {
+  try { return await createImageBitmap(blobOrFile); }
+  catch {
     const u = URL.createObjectURL(blobOrFile);
-    try {
-      return await new Promise((ok, no) => {
-        const im = new Image();
-        im.onload = () => ok(im);
-        im.onerror = () => no(new Error('Image decode failed'));
-        im.src = u;
-      });
-    } finally { URL.revokeObjectURL(u); }
+    try { return await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('Image decode failed')); im.src = u; }); }
+    finally { URL.revokeObjectURL(u); }
   }
 }
 
 function renderScaledCanvas(src, targetW, targetH, fillBg = null, sharpen = false) {
-  let cur = src;
-  let curW = src.width || src.naturalWidth;
-  let curH = src.height || src.naturalHeight;
+  let cur = src, curW = src.width || src.naturalWidth, curH = src.height || src.naturalHeight;
   const downscaled = targetW < curW || targetH < curH;
-
-  // Progressive 2x halving for crisp, alias-free downscaling
   while (curW > targetW * 2 && curH > targetH * 2) {
-    const nw = Math.max(targetW, Math.round(curW * 0.5));
-    const nh = Math.max(targetH, Math.round(curH * 0.5));
-    const step = document.createElement('canvas');
-    step.width = nw; step.height = nh;
-    const sx = step.getContext('2d');
-    sx.imageSmoothingEnabled = true;
-    sx.imageSmoothingQuality = 'high';
+    const nw = Math.max(targetW, Math.round(curW * 0.5)), nh = Math.max(targetH, Math.round(curH * 0.5));
+    const step = document.createElement('canvas'); step.width = nw; step.height = nh;
+    const sx = step.getContext('2d'); sx.imageSmoothingEnabled = true; sx.imageSmoothingQuality = 'high';
     sx.drawImage(cur, 0, 0, nw, nh);
-    cur = step;
-    curW = nw; curH = nh;
+    cur = step; curW = nw; curH = nh;
   }
-
-  const canvas = document.createElement('canvas');
-  canvas.width = targetW; canvas.height = targetH;
+  const canvas = document.createElement('canvas'); canvas.width = targetW; canvas.height = targetH;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (fillBg) { ctx.fillStyle = fillBg; ctx.fillRect(0, 0, targetW, targetH); }
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(cur, 0, 0, targetW, targetH);
 
-  // Subtle perceptual unsharp mask when downscaled to preserve fine crispness
   if (sharpen && downscaled && targetW >= 120 && targetH >= 120 && targetW * targetH <= 12e6) {
-    const imgData = ctx.getImageData(0, 0, targetW, targetH);
-    const d = imgData.data;
-    const copy = new Uint8ClampedArray(d);
-    const amt = 0.22;
-    const w4 = targetW * 4;
+    const imgData = ctx.getImageData(0, 0, targetW, targetH), d = imgData.data, copy = new Uint8ClampedArray(d), amt = 0.22, w4 = targetW * 4;
     for (let y = 1; y < targetH - 1; y++) {
       const row = y * w4;
       for (let x = 1; x < targetW - 1; x++) {
@@ -1170,12 +1148,10 @@ const IMG_PRESETS = {
 async function compressRasterImage(blobOrFile, presetKey, outMime, opts = {}) {
   const p = IMG_PRESETS[presetKey];
   const bmp = await decodeImageSource(blobOrFile);
-  const origW = bmp.width || bmp.naturalWidth;
-  const origH = bmp.height || bmp.naturalHeight;
+  const origW = bmp.width || bmp.naturalWidth, origH = bmp.height || bmp.naturalHeight;
   const maxDim = opts.maxDim === 'orig' ? Infinity : (opts.maxDim || p.maxDim);
   const scale = Math.min(1, maxDim / Math.max(origW, origH));
-  const w = Math.max(1, Math.round(origW * scale));
-  const h = Math.max(1, Math.round(origH * scale));
+  const w = Math.max(1, Math.round(origW * scale)), h = Math.max(1, Math.round(origH * scale));
   const quality = typeof opts.quality === 'number' ? opts.quality : p.q;
   const sharpen = opts.sharpen !== false;
 
@@ -1184,10 +1160,8 @@ async function compressRasterImage(blobOrFile, presetKey, outMime, opts = {}) {
 
   let outBlob;
   if (outMime === 'image/png') {
-    const ctx = canvas.getContext('2d');
-    const rgba = ctx.getImageData(0, 0, w, h).data;
+    const rgba = canvas.getContext('2d').getImageData(0, 0, w, h).data;
     const indexed = await encodeIndexedPNG(rgba, w, h, p.pngColors, p.dither);
-    // Also check native lossless canvas PNG if small; keep smaller
     const native = await new Promise(r => canvas.toBlob(r, 'image/png'));
     outBlob = (native && native.size < indexed.size) ? native : indexed;
   } else {
@@ -1197,34 +1171,18 @@ async function compressRasterImage(blobOrFile, presetKey, outMime, opts = {}) {
   return { blob: outBlob, width: w, height: h, origWidth: origW, origHeight: origH };
 }
 
-/* ============================================================================
- * 5. PURE-JS STRUCTURAL PDF OPTIMIZER (100% Text, Fonts, Vectors & Links Kept!)
- * ========================================================================== */
 function undoPngPredictor(data, columns, colors = 1, bpc = 8) {
-  const bpp = Math.max(1, Math.ceil((colors * bpc) / 8));
-  const rowBytes = Math.ceil((columns * colors * bpc) / 8);
-  const stride = rowBytes + 1;
-  const rows = Math.floor(data.length / stride);
-  const out = new Uint8Array(rows * rowBytes);
+  const bpp = Math.max(1, Math.ceil((colors * bpc) / 8)), rowBytes = Math.ceil((columns * colors * bpc) / 8), stride = rowBytes + 1;
+  const rows = Math.floor(data.length / stride), out = new Uint8Array(rows * rowBytes);
   for (let r = 0; r < rows; r++) {
-    const filter = data[r * stride];
-    const inOff = r * stride + 1;
-    const outOff = r * rowBytes;
+    const filter = data[r * stride], inOff = r * stride + 1, outOff = r * rowBytes;
     for (let i = 0; i < rowBytes; i++) {
-      const x = data[inOff + i];
-      const a = i >= bpp ? out[outOff + i - bpp] : 0;
-      const b = r > 0 ? out[outOff - rowBytes + i] : 0;
-      const c = (r > 0 && i >= bpp) ? out[outOff - rowBytes + i - bpp] : 0;
+      const x = data[inOff + i], a = i >= bpp ? out[outOff + i - bpp] : 0, b = r > 0 ? out[outOff - rowBytes + i] : 0, c = (r > 0 && i >= bpp) ? out[outOff - rowBytes + i - bpp] : 0;
       let val = x;
       if (filter === 1) val = (x + a) & 0xFF;
       else if (filter === 2) val = (x + b) & 0xFF;
       else if (filter === 3) val = (x + ((a + b) >> 1)) & 0xFF;
-      else if (filter === 4) {
-        const p = a + b - c;
-        const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
-        const pr = (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c);
-        val = (x + pr) & 0xFF;
-      }
+      else if (filter === 4) { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); val = (x + ((pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c))) & 0xFF; }
       out[outOff + i] = val;
     }
   }
@@ -1232,31 +1190,19 @@ function undoPngPredictor(data, columns, colors = 1, bpc = 8) {
 }
 
 class PdfReader {
-  constructor(bytes) {
-    this.b = bytes;
-    this.len = bytes.length;
-    this.xref = new Map(); // objNum -> { type: 1|2, offset, gen, stmObj, idx }
-    this.trailer = {};
-    this.objStmCache = new Map();
-  }
-
+  constructor(bytes) { this.b = bytes; this.len = bytes.length; this.xref = new Map(); this.trailer = {}; this.objStmCache = new Map(); }
   isWS(c) { return c === 0 || c === 9 || c === 10 || c === 12 || c === 13 || c === 32; }
   isDelim(c) { return c === 40 || c === 41 || c === 60 || c === 62 || c === 91 || c === 93 || c === 123 || c === 125 || c === 47 || c === 37; }
-
   skipWS(pos, buf = this.b) {
     const len = buf.length;
     while (pos < len) {
       const c = buf[pos];
       if (this.isWS(c)) { pos++; continue; }
-      if (c === 37) { // % comment
-        while (pos < len && buf[pos] !== 10 && buf[pos] !== 13) pos++;
-        continue;
-      }
+      if (c === 37) { while (pos < len && buf[pos] !== 10 && buf[pos] !== 13) pos++; continue; }
       break;
     }
     return pos;
   }
-
   readToken(pos, buf = this.b) {
     pos = this.skipWS(pos, buf);
     const len = buf.length;
@@ -1266,57 +1212,35 @@ class PdfReader {
     if (c === 62 && buf[pos + 1] === 62) return { val: '>>', pos: pos + 2 };
     if (c === 91) return { val: '[', pos: pos + 1 };
     if (c === 93) return { val: ']', pos: pos + 1 };
-    if (c === 40) { // literal string (...)
+    if (c === 40) {
       let depth = 1, i = pos + 1;
-      while (i < len && depth > 0) {
-        if (buf[i] === 92) { i += 2; continue; }
-        if (buf[i] === 40) depth++;
-        else if (buf[i] === 41) depth--;
-        i++;
-      }
+      while (i < len && depth > 0) { if (buf[i] === 92) { i += 2; continue; } if (buf[i] === 40) depth++; else if (buf[i] === 41) depth--; i++; }
       return { val: { __type: 'str', raw: buf.subarray(pos, i) }, pos: i };
     }
-    if (c === 60) { // hex string <...>
-      let i = pos + 1;
-      while (i < len && buf[i] !== 62) i++;
-      return { val: { __type: 'hex', raw: buf.subarray(pos, Math.min(len, i + 1)) }, pos: Math.min(len, i + 1) };
-    }
-    if (c === 47) { // /Name
-      let i = pos + 1;
-      while (i < len && !this.isWS(buf[i]) && !this.isDelim(buf[i])) i++;
-      return { val: { __type: 'name', name: bytesToLatin1(buf, pos + 1, i) }, pos: i };
-    }
-    let i = pos;
-    while (i < len && !this.isWS(buf[i]) && !this.isDelim(buf[i])) i++;
+    if (c === 60) { let i = pos + 1; while (i < len && buf[i] !== 62) i++; return { val: { __type: 'hex', raw: buf.subarray(pos, Math.min(len, i + 1)) }, pos: Math.min(len, i + 1) }; }
+    if (c === 47) { let i = pos + 1; while (i < len && !this.isWS(buf[i]) && !this.isDelim(buf[i])) i++; return { val: { __type: 'name', name: bytesToLatin1(buf, pos + 1, i) }, pos: i }; }
+    let i = pos; while (i < len && !this.isWS(buf[i]) && !this.isDelim(buf[i])) i++;
     return { val: bytesToLatin1(buf, pos, i), pos: i };
   }
-
   parseValue(pos, buf = this.b) {
     const t = this.readToken(pos, buf);
     if (t.val === null) return { val: null, pos: t.pos };
     if (t.val === '<<') {
-      const dict = new Map();
-      let p = t.pos;
+      const dict = new Map(); let p = t.pos;
       while (p < buf.length) {
         const kt = this.readToken(p, buf);
         if (kt.val === '>>' || kt.val === null) return { val: { __type: 'dict', map: dict }, pos: kt.pos };
-        if (kt.val && kt.val.__type === 'name') {
-          const vt = this.parseValue(kt.pos, buf);
-          dict.set(kt.val.name, vt.val);
-          p = vt.pos;
-        } else { p = kt.pos; }
+        if (kt.val && kt.val.__type === 'name') { const vt = this.parseValue(kt.pos, buf); dict.set(kt.val.name, vt.val); p = vt.pos; }
+        else p = kt.pos;
       }
       return { val: { __type: 'dict', map: dict }, pos: p };
     }
     if (t.val === '[') {
-      const arr = [];
-      let p = t.pos;
+      const arr = []; let p = t.pos;
       while (p < buf.length) {
         const peek = this.readToken(p, buf);
         if (peek.val === ']' || peek.val === null) return { val: { __type: 'arr', items: arr }, pos: peek.pos };
-        const vt = this.parseValue(p, buf);
-        arr.push(vt.val);
-        p = vt.pos;
+        const vt = this.parseValue(p, buf); arr.push(vt.val); p = vt.pos;
       }
       return { val: { __type: 'arr', items: arr }, pos: p };
     }
@@ -1325,14 +1249,10 @@ class PdfReader {
       if (t.val === 'false') return { val: false, pos: t.pos };
       if (t.val === 'null') return { val: null, pos: t.pos };
       if (/^[+-]?\d+$/.test(t.val)) {
-        const n1 = parseInt(t.val, 10);
-        // Check if indirect reference: N G R
-        const t2 = this.readToken(t.pos, buf);
+        const n1 = parseInt(t.val, 10), t2 = this.readToken(t.pos, buf);
         if (typeof t2.val === 'string' && /^\d+$/.test(t2.val)) {
           const t3 = this.readToken(t2.pos, buf);
-          if (t3.val === 'R') {
-            return { val: { __type: 'ref', num: n1, gen: parseInt(t2.val, 10) }, pos: t3.pos };
-          }
+          if (t3.val === 'R') return { val: { __type: 'ref', num: n1, gen: parseInt(t2.val, 10) }, pos: t3.pos };
         }
         return { val: n1, pos: t.pos };
       }
@@ -1340,107 +1260,69 @@ class PdfReader {
     }
     return { val: t.val, pos: t.pos };
   }
-
   findStartXref() {
-    const tailLen = Math.min(this.len, 4096);
-    const tail = bytesToLatin1(this.b, this.len - tailLen, this.len);
-    const idx = tail.lastIndexOf('startxref');
+    const tailLen = Math.min(this.len, 4096), tail = bytesToLatin1(this.b, this.len - tailLen, this.len), idx = tail.lastIndexOf('startxref');
     if (idx < 0) throw new Error('Could not locate PDF startxref table.');
     const m = tail.slice(idx + 9).match(/\s*(\d+)/);
     if (!m) throw new Error('Invalid PDF startxref offset.');
     return parseInt(m[1], 10);
   }
-
   async init() {
-    const startOff = this.findStartXref();
-    const visited = new Set();
-    const queue = [startOff];
+    const startOff = this.findStartXref(), visited = new Set(), queue = [startOff];
     let primaryTrailer = null;
-
     while (queue.length > 0) {
       const off = queue.shift();
       if (visited.has(off) || off < 0 || off >= this.len) continue;
       visited.add(off);
-
-      const p = this.skipWS(off);
-      const head = bytesToLatin1(this.b, p, Math.min(this.len, p + 12));
+      const p = this.skipWS(off), head = bytesToLatin1(this.b, p, Math.min(this.len, p + 12));
       if (head.startsWith('xref')) {
         const tr = this.parseClassicXref(p);
         if (!primaryTrailer) primaryTrailer = tr;
-        const prev = tr.get('Prev');
-        if (typeof prev === 'number') queue.push(prev);
-        const xstm = tr.get('XRefStm');
-        if (typeof xstm === 'number') queue.push(xstm);
+        if (typeof tr.get('Prev') === 'number') queue.push(tr.get('Prev'));
+        if (typeof tr.get('XRefStm') === 'number') queue.push(tr.get('XRefStm'));
       } else {
         const tr = await this.parseXrefStream(p);
         if (!primaryTrailer) primaryTrailer = tr;
-        const prev = tr.get('Prev');
-        if (typeof prev === 'number') queue.push(prev);
+        if (typeof tr.get('Prev') === 'number') queue.push(tr.get('Prev'));
       }
     }
     if (!primaryTrailer) throw new Error('Could not read PDF cross-reference table.');
     this.trailer = primaryTrailer;
   }
-
   parseClassicXref(pos) {
-    pos += 4; // skip 'xref'
+    pos += 4;
     while (pos < this.len) {
       pos = this.skipWS(pos);
       const tok = this.readToken(pos);
-      if (tok.val === 'trailer') {
-        const dv = this.parseValue(tok.pos);
-        return dv.val && dv.val.__type === 'dict' ? dv.val.map : new Map();
-      }
+      if (tok.val === 'trailer') { const dv = this.parseValue(tok.pos); return dv.val && dv.val.__type === 'dict' ? dv.val.map : new Map(); }
       if (typeof tok.val !== 'string' || !/^\d+$/.test(tok.val)) break;
-      const startNum = parseInt(tok.val, 10);
-      const cntTok = this.readToken(tok.pos);
-      const count = parseInt(cntTok.val, 10);
+      const startNum = parseInt(tok.val, 10), cntTok = this.readToken(tok.pos), count = parseInt(cntTok.val, 10);
       pos = cntTok.pos;
       for (let i = 0; i < count; i++) {
-        const oT = this.readToken(pos);
-        const gT = this.readToken(oT.pos);
-        const fT = this.readToken(gT.pos);
+        const oT = this.readToken(pos), gT = this.readToken(oT.pos), fT = this.readToken(gT.pos);
         pos = fT.pos;
         const num = startNum + i;
         if (!this.xref.has(num)) {
-          if (fT.val === 'n') {
-            this.xref.set(num, { type: 1, offset: parseInt(oT.val, 10), gen: parseInt(gT.val, 10) });
-          } else {
-            this.xref.set(num, { type: 0, offset: 0, gen: 65535 });
-          }
+          if (fT.val === 'n') this.xref.set(num, { type: 1, offset: parseInt(oT.val, 10), gen: parseInt(gT.val, 10) });
+          else this.xref.set(num, { type: 0, offset: 0, gen: 65535 });
         }
       }
     }
     return new Map();
   }
-
   async parseXrefStream(pos) {
     const obj = this.parseIndirectAt(pos);
     if (!obj || !obj.dict || !obj.stream) throw new Error('Invalid PDF XRef stream.');
-    const dict = obj.dict;
-    let stream = obj.stream;
-    stream = await this.decodeFilterStream(stream, dict);
-
-    const wArr = dict.get('W')?.items || [1, 2, 1];
-    const [w1, w2, w3] = wArr;
-    const entrySize = w1 + w2 + w3;
-    const size = dict.get('Size') || 0;
+    const dict = obj.dict, stream = await this.decodeFilterStream(obj.stream, dict);
+    const [w1, w2, w3] = dict.get('W')?.items || [1, 2, 1], entrySize = w1 + w2 + w3, size = dict.get('Size') || 0;
     const indexItems = dict.get('Index')?.items || [0, size];
-
-    const readInt = (buf, off, n) => {
-      let v = 0;
-      for (let i = 0; i < n; i++) v = v * 256 + buf[off + i];
-      return v;
-    };
-
+    const readInt = (buf, off, n) => { let v = 0; for (let i = 0; i < n; i++) v = v * 256 + buf[off + i]; return v; };
     let sOff = 0;
     for (let k = 0; k < indexItems.length; k += 2) {
       const start = indexItems[k], count = indexItems[k + 1];
       for (let i = 0; i < count; i++) {
         if (sOff + entrySize > stream.length) break;
-        const f1 = w1 > 0 ? readInt(stream, sOff, w1) : 1;
-        const f2 = w2 > 0 ? readInt(stream, sOff + w1, w2) : 0;
-        const f3 = w3 > 0 ? readInt(stream, sOff + w1 + w2, w3) : 0;
+        const f1 = w1 > 0 ? readInt(stream, sOff, w1) : 1, f2 = w2 > 0 ? readInt(stream, sOff + w1, w2) : 0, f3 = w3 > 0 ? readInt(stream, sOff + w1 + w2, w3) : 0;
         sOff += entrySize;
         const num = start + i;
         if (!this.xref.has(num)) {
@@ -1452,40 +1334,24 @@ class PdfReader {
     }
     return dict;
   }
-
   findBytes(needle, from, maxEnd = this.len) {
     const nLen = needle.length;
-    outer: for (let i = from; i <= maxEnd - nLen; i++) {
-      for (let j = 0; j < nLen; j++) if (this.b[i + j] !== needle[j]) continue outer;
-      return i;
-    }
+    outer: for (let i = from; i <= maxEnd - nLen; i++) { for (let j = 0; j < nLen; j++) if (this.b[i + j] !== needle[j]) continue outer; return i; }
     return -1;
   }
-
   parseIndirectAt(pos) {
-    const tNum = this.readToken(pos);
-    const tGen = this.readToken(tNum.pos);
-    const tObj = this.readToken(tGen.pos);
+    const tNum = this.readToken(pos), tGen = this.readToken(tNum.pos), tObj = this.readToken(tGen.pos);
     if (tObj.val !== 'obj') return null;
-    const bodyStart = this.skipWS(tObj.pos);
-    const valRes = this.parseValue(bodyStart);
-    const nextTok = this.readToken(valRes.pos);
-
+    const bodyStart = this.skipWS(tObj.pos), valRes = this.parseValue(bodyStart), nextTok = this.readToken(valRes.pos);
     if (nextTok.val === 'stream' && valRes.val && valRes.val.__type === 'dict') {
       let sStart = nextTok.pos;
-      if (this.b[sStart] === 13 && this.b[sStart + 1] === 10) sStart += 2;
-      else if (this.b[sStart] === 10 || this.b[sStart] === 13) sStart += 1;
-
+      if (this.b[sStart] === 13 && this.b[sStart + 1] === 10) sStart += 2; else if (this.b[sStart] === 10 || this.b[sStart] === 13) sStart += 1;
       const lenVal = valRes.val.map.get('Length');
       let streamLen = typeof lenVal === 'number' ? lenVal : -1;
       if (lenVal && lenVal.__type === 'ref') {
         const refEntry = this.xref.get(lenVal.num);
-        if (refEntry && refEntry.type === 1) {
-          const refObj = this.parseIndirectAt(refEntry.offset);
-          if (refObj && typeof refObj.value === 'number') streamLen = refObj.value;
-        }
+        if (refEntry && refEntry.type === 1) { const refObj = this.parseIndirectAt(refEntry.offset); if (refObj && typeof refObj.value === 'number') streamLen = refObj.value; }
       }
-
       const ENDSTREAM = asciiBytes('endstream');
       let sEnd = -1;
       if (streamLen >= 0 && sStart + streamLen <= this.len) {
@@ -1500,86 +1366,37 @@ class PdfReader {
         if (sEnd > sStart && this.b[sEnd - 1] === 10) sEnd--;
         if (sEnd > sStart && this.b[sEnd - 1] === 13) sEnd--;
       }
-
-      return {
-        num: parseInt(tNum.val, 10),
-        gen: parseInt(tGen.val, 10),
-        value: valRes.val,
-        dict: valRes.val.map,
-        stream: this.b.subarray(sStart, sEnd),
-        rawBody: null
-      };
+      return { num: parseInt(tNum.val, 10), gen: parseInt(tGen.val, 10), value: valRes.val, dict: valRes.val.map, stream: this.b.subarray(sStart, sEnd), rawBody: null };
     }
-
-    // Non-stream object: slice exact raw body up to endobj for bit-exact preservation!
     const ENDOBJ = asciiBytes('endobj');
     const endIdx = nextTok.val === 'endobj' ? valRes.pos : this.findBytes(ENDOBJ, valRes.pos);
     const rawBody = endIdx > bodyStart ? this.b.subarray(bodyStart, endIdx) : this.b.subarray(bodyStart, valRes.pos);
-    return {
-      num: parseInt(tNum.val, 10),
-      gen: parseInt(tGen.val, 10),
-      value: valRes.val,
-      dict: valRes.val && valRes.val.__type === 'dict' ? valRes.val.map : null,
-      stream: null,
-      rawBody
-    };
+    return { num: parseInt(tNum.val, 10), gen: parseInt(tGen.val, 10), value: valRes.val, dict: valRes.val && valRes.val.__type === 'dict' ? valRes.val.map : null, stream: null, rawBody };
   }
-
   async loadObjStm(stmNum) {
     if (this.objStmCache.has(stmNum)) return this.objStmCache.get(stmNum);
-    const entry = this.xref.get(stmNum);
-    if (!entry || entry.type !== 1) return null;
-    const stmObj = this.parseIndirectAt(entry.offset);
-    if (!stmObj || !stmObj.dict || !stmObj.stream) return null;
+    const entry = this.xref.get(stmNum); if (!entry || entry.type !== 1) return null;
+    const stmObj = this.parseIndirectAt(entry.offset); if (!stmObj || !stmObj.dict || !stmObj.stream) return null;
     const decoded = await this.decodeFilterStream(stmObj.stream, stmObj.dict);
-    const n = stmObj.dict.get('N') || 0;
-    const first = stmObj.dict.get('First') || 0;
-    const offsets = [];
+    const n = stmObj.dict.get('N') || 0, first = stmObj.dict.get('First') || 0, offsets = [];
     let p = 0;
-    for (let i = 0; i < n; i++) {
-      const oT = this.readToken(p, decoded);
-      const rT = this.readToken(oT.pos, decoded);
-      p = rT.pos;
-      offsets.push({ num: parseInt(oT.val, 10), off: parseInt(rT.val, 10) });
-    }
+    for (let i = 0; i < n; i++) { const oT = this.readToken(p, decoded), rT = this.readToken(oT.pos, decoded); p = rT.pos; offsets.push({ num: parseInt(oT.val, 10), off: parseInt(rT.val, 10) }); }
     const map = new Map();
     for (let i = 0; i < offsets.length; i++) {
-      const start = first + offsets[i].off;
-      const end = (i + 1 < offsets.length) ? (first + offsets[i + 1].off) : decoded.length;
-      const slice = decoded.subarray(start, end);
+      const start = first + offsets[i].off, end = (i + 1 < offsets.length) ? (first + offsets[i + 1].off) : decoded.length, slice = decoded.subarray(start, end);
       const valRes = this.parseValue(0, slice);
-      map.set(offsets[i].num, {
-        num: offsets[i].num,
-        gen: 0,
-        value: valRes.val,
-        dict: valRes.val && valRes.val.__type === 'dict' ? valRes.val.map : null,
-        stream: null,
-        rawBody: slice
-      });
+      map.set(offsets[i].num, { num: offsets[i].num, gen: 0, value: valRes.val, dict: valRes.val && valRes.val.__type === 'dict' ? valRes.val.map : null, stream: null, rawBody: slice });
     }
     this.objStmCache.set(stmNum, map);
     return map;
   }
-
   async getObject(num) {
-    const entry = this.xref.get(num);
-    if (!entry || entry.type === 0) return null;
+    const entry = this.xref.get(num); if (!entry || entry.type === 0) return null;
     if (entry.type === 1) return this.parseIndirectAt(entry.offset);
-    if (entry.type === 2) {
-      const map = await this.loadObjStm(entry.stmObj);
-      return map ? (map.get(num) || null) : null;
-    }
+    if (entry.type === 2) { const map = await this.loadObjStm(entry.stmObj); return map ? (map.get(num) || null) : null; }
     return null;
   }
-
-  async resolve(val) {
-    if (val && val.__type === 'ref') {
-      const obj = await this.getObject(val.num);
-      return obj ? obj.value : null;
-    }
-    return val;
-  }
-
+  async resolve(val) { if (val && val.__type === 'ref') { const obj = await this.getObject(val.num); return obj ? obj.value : null; } return val; }
   getFilters(dict) {
     const f = dict.get('Filter');
     if (!f) return [];
@@ -1587,23 +1404,15 @@ class PdfReader {
     if (f.__type === 'arr') return f.items.map(x => x && x.__type === 'name' ? x.name : '');
     return [];
   }
-
   async decodeFilterStream(stream, dict) {
     const filters = this.getFilters(dict);
     if (filters.length === 0) return stream;
     if (filters.length === 1 && filters[0] === 'FlateDecode') {
-      let data = await inflateZlib(stream);
-      let dp = dict.get('DecodeParms');
+      let data = await inflateZlib(stream), dp = dict.get('DecodeParms');
       if (dp && dp.__type === 'ref') dp = await this.resolve(dp);
       if (dp && dp.__type === 'arr') dp = dp.items[0];
-      if (dp && dp.__type === 'dict') {
-        const pred = dp.map.get('Predictor') || 1;
-        if (pred >= 10) {
-          const cols = dp.map.get('Columns') || 1;
-          const colors = dp.map.get('Colors') || 1;
-          const bpc = dp.map.get('BitsPerComponent') || 8;
-          data = undoPngPredictor(data, cols, colors, bpc);
-        }
+      if (dp && dp.__type === 'dict' && (dp.map.get('Predictor') || 1) >= 10) {
+        data = undoPngPredictor(data, dp.map.get('Columns') || 1, dp.map.get('Colors') || 1, dp.map.get('BitsPerComponent') || 8);
       }
       return data;
     }
@@ -1621,20 +1430,13 @@ function serializePdfValue(val) {
   if (val.__type === 'str' || val.__type === 'hex') return val.raw;
   if (val.__type === 'arr') {
     const parts = [asciiBytes('[')];
-    for (let i = 0; i < val.items.length; i++) {
-      if (i > 0) parts.push(asciiBytes(' '));
-      parts.push(serializePdfValue(val.items[i]));
-    }
-    parts.push(asciiBytes(']'));
-    return concatBytes(parts);
+    for (let i = 0; i < val.items.length; i++) { if (i > 0) parts.push(asciiBytes(' ')); parts.push(serializePdfValue(val.items[i])); }
+    parts.push(asciiBytes(']')); return concatBytes(parts);
   }
   if (val.__type === 'dict') {
     const parts = [asciiBytes('<<')];
-    for (const [k, v] of val.map.entries()) {
-      parts.push(asciiBytes('/' + k + ' '), serializePdfValue(v), asciiBytes(' '));
-    }
-    parts.push(asciiBytes('>>'));
-    return concatBytes(parts);
+    for (const [k, v] of val.map.entries()) parts.push(asciiBytes('/' + k + ' '), serializePdfValue(v), asciiBytes(' '));
+    parts.push(asciiBytes('>>')); return concatBytes(parts);
   }
   return asciiBytes('null');
 }
@@ -1653,51 +1455,30 @@ const PDF_PRESETS = {
 };
 
 async function inspectPDF(file) {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const reader = new PdfReader(bytes);
+  const reader = new PdfReader(new Uint8Array(await file.arrayBuffer()));
   await reader.init();
-  const encrypted = reader.trailer.has('Encrypt');
-  if (encrypted) return { encrypted: true, pages: 0, images: 0, imageBytes: 0, totalObjects: reader.xref.size };
-
+  if (reader.trailer.has('Encrypt')) return { encrypted: true, pages: 0, images: 0, imageBytes: 0, totalObjects: reader.xref.size };
   let pages = 0, images = 0, imageBytes = 0, uncompressedStreams = 0;
   for (const [num, entry] of reader.xref.entries()) {
     if (entry.type === 0) continue;
     const obj = await reader.getObject(num);
     if (!obj || !obj.dict) continue;
-    const typeName = obj.dict.get('Type')?.name;
-    const subName = obj.dict.get('Subtype')?.name;
-    if (typeName === 'Page') pages++;
-    if (subName === 'Image' && obj.stream) {
-      images++;
-      imageBytes += obj.stream.byteLength;
-    } else if (obj.stream && reader.getFilters(obj.dict).length === 0 && obj.stream.byteLength > 256) {
-      uncompressedStreams++;
-    }
+    if (obj.dict.get('Type')?.name === 'Page') pages++;
+    if (obj.dict.get('Subtype')?.name === 'Image' && obj.stream) { images++; imageBytes += obj.stream.byteLength; }
+    else if (obj.stream && reader.getFilters(obj.dict).length === 0 && obj.stream.byteLength > 256) uncompressedStreams++;
   }
   return { encrypted: false, pages, images, imageBytes, uncompressedStreams, totalObjects: reader.xref.size };
 }
 
 async function optimizePDF(file, presetKey, opts, onProgress, checkCancel) {
-  const p = PDF_PRESETS[presetKey];
-  const maxPx = opts.docMaxPx === 'orig' ? Infinity : (opts.docMaxPx || p.maxPx);
-  const stripMeta = opts.stripMeta !== false;
-
+  const p = PDF_PRESETS[presetKey], maxPx = opts.docMaxPx === 'orig' ? Infinity : (opts.docMaxPx || p.maxPx), stripMeta = opts.stripMeta !== false;
   onProgress(0.05, 'Parsing PDF structure & cross-references…');
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const reader = new PdfReader(bytes);
+  const reader = new PdfReader(new Uint8Array(await file.arrayBuffer()));
   await reader.init();
+  if (reader.trailer.has('Encrypt')) throw new Error('This PDF is encrypted/password-protected. Unlock it first, or select ZIP Archive output.');
 
-  if (reader.trailer.has('Encrypt')) {
-    throw new Error('This PDF is encrypted/password-protected. Unlock it first, or select ZIP Archive output.');
-  }
-
-  // Step 1: Reachability traversal from /Root (and /Info if keeping metadata)
   onProgress(0.12, 'Tracing active pages, fonts & resources…');
-  const reachable = new Set();
-  const loaded = new Map();
-  const rootRef = reader.trailer.get('Root');
-  const infoRef = stripMeta ? null : reader.trailer.get('Info');
-  const stack = [];
+  const reachable = new Set(), loaded = new Map(), rootRef = reader.trailer.get('Root'), infoRef = stripMeta ? null : reader.trailer.get('Info'), stack = [];
   if (rootRef && rootRef.__type === 'ref') stack.push(rootRef.num);
   if (infoRef && infoRef.__type === 'ref') stack.push(infoRef.num);
 
@@ -1706,361 +1487,195 @@ async function optimizePDF(file, presetKey, opts, onProgress, checkCancel) {
     checkCancel();
     const num = stack.pop();
     if (reachable.has(num)) continue;
-    const obj = await reader.getObject(num);
-    if (!obj) continue;
-    // Never include old XRef or ObjStm containers in rebuilt file
+    const obj = await reader.getObject(num); if (!obj) continue;
     const tName = obj.dict?.get('Type')?.name;
     if (tName === 'XRef' || tName === 'ObjStm') continue;
     reachable.add(num);
-
-    // Strip /Metadata & /Thumb pointers if requested
     if (stripMeta && obj.dict && (obj.dict.has('Metadata') || obj.dict.has('Thumb'))) {
       const cloned = new Map(obj.dict);
       if (cloned.delete('Metadata')) strippedMetaCount++;
       if (cloned.delete('Thumb')) strippedMetaCount++;
-      obj.dict = cloned;
-      obj.value = { __type: 'dict', map: cloned };
-      obj.modified = true;
+      obj.dict = cloned; obj.value = { __type: 'dict', map: cloned }; obj.modified = true;
     }
-
     loaded.set(num, obj);
-    const refs = new Set();
-    collectPdfRefs(obj.value, refs);
+    const refs = new Set(); collectPdfRefs(obj.value, refs);
     for (const r of refs) if (!reachable.has(r)) stack.push(r);
   }
 
-  // Step 2: Optimize embedded raster images & uncompressed streams
-  const imageObjs = [];
-  const otherStreams = [];
+  const imageObjs = [], otherStreams = [];
   for (const obj of loaded.values()) {
     if (!obj.stream || !obj.dict) continue;
     if (obj.dict.get('Subtype')?.name === 'Image') imageObjs.push(obj);
     else otherStreams.push(obj);
   }
 
-  let imagesOptimized = 0, imgBytesSaved = 0, streamsDeflated = 0, streamBytesSaved = 0;
+  let imagesOptimized = 0, imgBytesSaved = 0, streamsDeflated = 0, doneWork = 0;
   const totalWork = Math.max(1, imageObjs.length + otherStreams.length);
-  let doneWork = 0;
 
   for (const obj of imageObjs) {
-    checkCancel();
-    doneWork++;
+    checkCancel(); doneWork++;
     onProgress(0.15 + 0.72 * (doneWork / totalWork), `Optimizing embedded image ${doneWork} of ${imageObjs.length}…`);
-
     try {
       const dict = obj.dict;
-      if (dict.get('ImageMask') === true) continue;
-      if (obj.stream.byteLength < 6000) continue; // Tiny icon/spacer — skip
-
-      const width = await reader.resolve(dict.get('Width'));
-      const height = await reader.resolve(dict.get('Height'));
-      const bpc = await reader.resolve(dict.get('BitsPerComponent')) || 8;
+      if (dict.get('ImageMask') === true || obj.stream.byteLength < 6000) continue;
+      const width = await reader.resolve(dict.get('Width')), height = await reader.resolve(dict.get('Height')), bpc = await reader.resolve(dict.get('BitsPerComponent')) || 8;
       if (typeof width !== 'number' || typeof height !== 'number' || width < 32 || height < 32) continue;
-
-      // Determine ColorSpace channels safely (only optimize RGB or Gray; never touch CMYK/Indexed/Separation)
-      let cs = await reader.resolve(dict.get('ColorSpace'));
-      let channels = 0;
-      if (cs && cs.__type === 'name') {
-        if (cs.name === 'DeviceRGB') channels = 3;
-        else if (cs.name === 'DeviceGray') channels = 1;
-      } else if (cs && cs.__type === 'arr' && cs.items[0]?.name === 'ICCBased') {
+      let cs = await reader.resolve(dict.get('ColorSpace')), channels = 0;
+      if (cs && cs.__type === 'name') { if (cs.name === 'DeviceRGB') channels = 3; else if (cs.name === 'DeviceGray') channels = 1; }
+      else if (cs && cs.__type === 'arr' && cs.items[0]?.name === 'ICCBased') {
         const iccObj = cs.items[1]?.__type === 'ref' ? await reader.getObject(cs.items[1].num) : null;
-        const nCh = iccObj?.dict?.get('N');
-        if (nCh === 3 || nCh === 1) channels = nCh;
+        const nCh = iccObj?.dict?.get('N'); if (nCh === 3 || nCh === 1) channels = nCh;
       }
       if (channels !== 3 && channels !== 1) continue;
 
-      const filters = reader.getFilters(dict);
-      const hasMask = dict.has('SMask') || dict.has('Mask');
-      // If image has an alpha SMask, keep exact pixel dimensions so mask aligns 100% perfectly
-      const effMaxPx = hasMask ? Math.max(width, height) : maxPx;
-      const scale = Math.min(1, effMaxPx / Math.max(width, height));
-      const tw = Math.max(1, Math.round(width * scale));
-      const th = Math.max(1, Math.round(height * scale));
-
+      const filters = reader.getFilters(dict), hasMask = dict.has('SMask') || dict.has('Mask');
+      const effMaxPx = hasMask ? Math.max(width, height) : maxPx, scale = Math.min(1, effMaxPx / Math.max(width, height));
+      const tw = Math.max(1, Math.round(width * scale)), th = Math.max(1, Math.round(height * scale));
       let canvas = null;
       if (filters.length === 1 && filters[0] === 'DCTDecode') {
-        const jpgBlob = new Blob([obj.stream], { type: 'image/jpeg' });
-        const bmp = await decodeImageSource(jpgBlob);
-        canvas = renderScaledCanvas(bmp, tw, th, '#ffffff', true);
-        if (bmp.close) bmp.close();
+        const bmp = await decodeImageSource(new Blob([obj.stream], { type: 'image/jpeg' }));
+        canvas = renderScaledCanvas(bmp, tw, th, '#ffffff', true); if (bmp.close) bmp.close();
       } else if (bpc === 8 && (filters.length === 0 || (filters.length === 1 && filters[0] === 'FlateDecode'))) {
         const rawPixels = filters.length === 0 ? obj.stream : await reader.decodeFilterStream(obj.stream, dict);
         if (rawPixels.length === width * height * channels) {
-          const srcCanvas = document.createElement('canvas');
-          srcCanvas.width = width; srcCanvas.height = height;
-          const sctx = srcCanvas.getContext('2d');
-          const idata = sctx.createImageData(width, height);
-          const d = idata.data;
-          if (channels === 3) {
-            for (let s = 0, t = 0; s < rawPixels.length; s += 3, t += 4) {
-              d[t] = rawPixels[s]; d[t + 1] = rawPixels[s + 1]; d[t + 2] = rawPixels[s + 2]; d[t + 3] = 255;
-            }
-          } else {
-            for (let s = 0, t = 0; s < rawPixels.length; s++, t += 4) {
-              const g = rawPixels[s]; d[t] = g; d[t + 1] = g; d[t + 2] = g; d[t + 3] = 255;
-            }
-          }
+          const srcCanvas = document.createElement('canvas'); srcCanvas.width = width; srcCanvas.height = height;
+          const sctx = srcCanvas.getContext('2d'), idata = sctx.createImageData(width, height), d = idata.data;
+          if (channels === 3) { for (let s = 0, t = 0; s < rawPixels.length; s += 3, t += 4) { d[t] = rawPixels[s]; d[t + 1] = rawPixels[s + 1]; d[t + 2] = rawPixels[s + 2]; d[t + 3] = 255; } }
+          else { for (let s = 0, t = 0; s < rawPixels.length; s++, t += 4) { const g = rawPixels[s]; d[t] = g; d[t + 1] = g; d[t + 2] = g; d[t + 3] = 255; } }
           sctx.putImageData(idata, 0, 0);
           canvas = (tw === width && th === height) ? srcCanvas : renderScaledCanvas(srcCanvas, tw, th, '#ffffff', true);
         }
       }
-
       if (!canvas) continue;
       const newBlob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', p.q));
       if (!newBlob) continue;
       const newBytes = new Uint8Array(await newBlob.arrayBuffer());
-      // Only replace if genuinely smaller (at least 10% smaller)
       if (newBytes.byteLength < obj.stream.byteLength * 0.90) {
-        imgBytesSaved += (obj.stream.byteLength - newBytes.byteLength);
-        imagesOptimized++;
+        imgBytesSaved += (obj.stream.byteLength - newBytes.byteLength); imagesOptimized++;
         const newDict = new Map(dict);
-        newDict.set('Width', tw);
-        newDict.set('Height', th);
-        newDict.set('BitsPerComponent', 8);
-        newDict.set('ColorSpace', { __type: 'name', name: 'DeviceRGB' });
-        newDict.set('Filter', { __type: 'name', name: 'DCTDecode' });
-        newDict.set('Length', newBytes.byteLength);
-        newDict.delete('DecodeParms');
-        newDict.delete('Decode');
-        obj.dict = newDict;
-        obj.value = { __type: 'dict', map: newDict };
-        obj.stream = newBytes;
-        obj.modified = true;
+        newDict.set('Width', tw); newDict.set('Height', th); newDict.set('BitsPerComponent', 8);
+        newDict.set('ColorSpace', { __type: 'name', name: 'DeviceRGB' }); newDict.set('Filter', { __type: 'name', name: 'DCTDecode' });
+        newDict.set('Length', newBytes.byteLength); newDict.delete('DecodeParms'); newDict.delete('Decode');
+        obj.dict = newDict; obj.value = { __type: 'dict', map: newDict }; obj.stream = newBytes; obj.modified = true;
       }
-    } catch {
-      // Safely leave untouched on any exotic image encoding
-    }
+    } catch {}
   }
 
   for (const obj of otherStreams) {
-    checkCancel();
-    doneWork++;
-    const filters = reader.getFilters(obj.dict);
-    if (filters.length === 0 && obj.stream.byteLength > 256) {
+    checkCancel(); doneWork++;
+    if (reader.getFilters(obj.dict).length === 0 && obj.stream.byteLength > 256) {
       try {
         const deflated = await deflateZlib(obj.stream);
         if (deflated.byteLength < obj.stream.byteLength * 0.92) {
-          streamBytesSaved += (obj.stream.byteLength - deflated.byteLength);
           streamsDeflated++;
           const newDict = new Map(obj.dict);
-          newDict.set('Filter', { __type: 'name', name: 'FlateDecode' });
-          newDict.set('Length', deflated.byteLength);
-          obj.dict = newDict;
-          obj.value = { __type: 'dict', map: newDict };
-          obj.stream = deflated;
-          obj.modified = true;
+          newDict.set('Filter', { __type: 'name', name: 'FlateDecode' }); newDict.set('Length', deflated.byteLength);
+          obj.dict = newDict; obj.value = { __type: 'dict', map: newDict }; obj.stream = deflated; obj.modified = true;
         }
       } catch {}
     }
   }
 
-  // Step 3: Rebuild compact PDF with clean xref table
   onProgress(0.92, 'Rebuilding compact PDF structure…');
   const parts = [new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x37, 0x0A, 0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A])];
-  let cursor = parts[0].byteLength;
+  let cursor = parts[0].byteLength, maxObjNum = 0;
   const offsets = new Map();
-  let maxObjNum = 0;
-
-  const sortedNums = Array.from(loaded.keys()).sort((a, b) => a - b);
-  for (const num of sortedNums) {
-    const obj = loaded.get(num);
-    if (num > maxObjNum) maxObjNum = num;
+  for (const num of Array.from(loaded.keys()).sort((a, b) => a - b)) {
+    const obj = loaded.get(num); if (num > maxObjNum) maxObjNum = num;
     offsets.set(num, { offset: cursor, gen: obj.gen || 0 });
-
-    const head = asciiBytes(`${num} ${obj.gen || 0} obj\n`);
-    parts.push(head);
-    cursor += head.byteLength;
-
+    const head = asciiBytes(`${num} ${obj.gen || 0} obj\n`); parts.push(head); cursor += head.byteLength;
     if (obj.stream !== null) {
-      // Ensure /Length is direct & exact
-      const dMap = new Map(obj.dict);
-      dMap.set('Length', obj.stream.byteLength);
-      const dictBytes = serializePdfValue({ __type: 'dict', map: dMap });
-      const mid = asciiBytes('\nstream\n');
-      const tail = asciiBytes('\nendstream\nendobj\n');
-      parts.push(dictBytes, mid, obj.stream, tail);
-      cursor += dictBytes.byteLength + mid.byteLength + obj.stream.byteLength + tail.byteLength;
+      const dMap = new Map(obj.dict); dMap.set('Length', obj.stream.byteLength);
+      const dictBytes = serializePdfValue({ __type: 'dict', map: dMap }), mid = asciiBytes('\nstream\n'), tail = asciiBytes('\nendstream\nendobj\n');
+      parts.push(dictBytes, mid, obj.stream, tail); cursor += dictBytes.byteLength + mid.byteLength + obj.stream.byteLength + tail.byteLength;
     } else if (!obj.modified && obj.rawBody) {
-      const tail = asciiBytes('\nendobj\n');
-      parts.push(obj.rawBody, tail);
-      cursor += obj.rawBody.byteLength + tail.byteLength;
+      const tail = asciiBytes('\nendobj\n'); parts.push(obj.rawBody, tail); cursor += obj.rawBody.byteLength + tail.byteLength;
     } else {
-      const valBytes = serializePdfValue(obj.value);
-      const tail = asciiBytes('\nendobj\n');
-      parts.push(valBytes, tail);
-      cursor += valBytes.byteLength + tail.byteLength;
+      const valBytes = serializePdfValue(obj.value), tail = asciiBytes('\nendobj\n'); parts.push(valBytes, tail); cursor += valBytes.byteLength + tail.byteLength;
     }
   }
 
-  const xrefOffset = cursor;
-  const size = maxObjNum + 1;
+  const xrefOffset = cursor, size = maxObjNum + 1;
   let xrefStr = `xref\n0 ${size}\n0000000000 65535 f \r\n`;
   for (let i = 1; i < size; i++) {
     const e = offsets.get(i);
-    if (e) {
-      xrefStr += String(e.offset).padStart(10, '0') + ' ' + String(e.gen).padStart(5, '0') + ' n \r\n';
-    } else {
-      xrefStr += '0000000000 65535 f \r\n';
-    }
+    xrefStr += e ? (String(e.offset).padStart(10, '0') + ' ' + String(e.gen).padStart(5, '0') + ' n \r\n') : '0000000000 65535 f \r\n';
   }
+  const trMap = new Map(); trMap.set('Size', size); if (rootRef) trMap.set('Root', rootRef); if (infoRef && loaded.has(infoRef.num)) trMap.set('Info', infoRef);
+  parts.push(asciiBytes(xrefStr + 'trailer\n'), serializePdfValue({ __type: 'dict', map: trMap }), asciiBytes(`\nstartxref\n${xrefOffset}\n%%EOF\n`));
 
-  const trMap = new Map();
-  trMap.set('Size', size);
-  if (rootRef) trMap.set('Root', rootRef);
-  if (infoRef && loaded.has(infoRef.num)) trMap.set('Info', infoRef);
-  const trBytes = serializePdfValue({ __type: 'dict', map: trMap });
-  parts.push(asciiBytes(xrefStr + 'trailer\n'), trBytes, asciiBytes(`\nstartxref\n${xrefOffset}\n%%EOF\n`));
-
-  const outBytes = concatBytes(parts);
-  const gcCount = Math.max(0, reader.xref.size - loaded.size);
   const details = ['100% vector text, fonts, layout & links preserved'];
   if (imagesOptimized > 0) details.push(`${imagesOptimized} embedded image${imagesOptimized > 1 ? 's' : ''} optimized (${fmtBytes(imgBytesSaved)} saved)`);
   if (streamsDeflated > 0) details.push(`${streamsDeflated} uncompressed stream${streamsDeflated > 1 ? 's' : ''} deflated`);
-  if (strippedMetaCount > 0 || gcCount > 2) details.push(`Cleaned unused objects & metadata bloat`);
-
-  return {
-    blob: new Blob([outBytes], { type: 'application/pdf' }),
-    details
-  };
+  if (strippedMetaCount > 0 || (reader.xref.size - loaded.size) > 2) details.push('Cleaned unused objects & metadata bloat');
+  return { blob: new Blob([concatBytes(parts)], { type: 'application/pdf' }), details };
 }
 
-/* ============================================================================
- * 6. OFFICE / OPENDOCUMENT / EPUB OPTIMIZER (DOCX, PPTX, XLSX, ODT, ODP, ODS, EPUB)
- * ========================================================================== */
-const OFFICE_IMG_RE = /\.(jpe?g|png|bmp|webp)$/i;
-const OFFICE_XML_RE = /\.(xml|rels|xhtml|html|css|svg)$/i;
-
+const OFFICE_IMG_RE = /\.(jpe?g|png|bmp|webp)$/i, OFFICE_XML_RE = /\.(xml|rels|xhtml|html|css|svg)$/i;
 async function inspectOfficeDoc(file) {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const entries = readZipDirectory(bytes);
+  const entries = readZipDirectory(new Uint8Array(await file.arrayBuffer()));
   let images = 0, imageBytes = 0, xmlCount = 0;
-  for (const e of entries) {
-    if (OFFICE_IMG_RE.test(e.name) && !/thumbnail/i.test(e.name)) {
-      images++;
-      imageBytes += e.compSize;
-    } else if (OFFICE_XML_RE.test(e.name)) {
-      xmlCount++;
-    }
-  }
+  for (const e of entries) { if (OFFICE_IMG_RE.test(e.name) && !/thumbnail/i.test(e.name)) { images++; imageBytes += e.compSize; } else if (OFFICE_XML_RE.test(e.name)) xmlCount++; }
   return { entries: entries.length, images, imageBytes, xmlCount };
 }
 
 async function optimizeOfficeDoc(file, presetKey, opts, onProgress, checkCancel) {
-  const p = IMG_PRESETS[presetKey];
-  const maxDim = opts.docMaxPx === 'orig' ? Infinity : (opts.docMaxPx || p.maxDim);
-  const stripMeta = opts.stripMeta !== false;
-  const isEpub = /\.epub$/i.test(file.name);
-
+  const p = IMG_PRESETS[presetKey], maxDim = opts.docMaxPx === 'orig' ? Infinity : (opts.docMaxPx || p.maxDim), stripMeta = opts.stripMeta !== false, isEpub = /\.epub$/i.test(file.name);
   onProgress(0.06, 'Reading document archive…');
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const entries = readZipDirectory(bytes);
+  const bytes = new Uint8Array(await file.arrayBuffer()), entries = readZipDirectory(bytes);
+  if (isEpub) entries.sort((a, b) => (a.name === 'mimetype' ? -1 : b.name === 'mimetype' ? 1 : 0));
 
-  // Ensure EPUB mimetype stays entry #0 uncompressed per EPUB spec
-  if (isEpub) {
-    entries.sort((a, b) => (a.name === 'mimetype' ? -1 : b.name === 'mimetype' ? 1 : 0));
-  }
-
-  const outItems = [];
-  let imgsOptimized = 0, imgSaved = 0, thumbsRemoved = 0;
-
+  const outItems = []; let imgsOptimized = 0, imgSaved = 0, thumbsRemoved = 0;
   for (let i = 0; i < entries.length; i++) {
     checkCancel();
     const entry = entries[i];
     onProgress(0.08 + 0.80 * ((i + 1) / entries.length), `Processing ${entry.name.split('/').pop()} (${i + 1}/${entries.length})…`);
-
-    if (stripMeta && /^docProps\/thumbnail\./i.test(entry.name)) {
-      thumbsRemoved++;
-      continue;
-    }
-
+    if (stripMeta && /^docProps\/thumbnail\./i.test(entry.name)) { thumbsRemoved++; continue; }
     let data = await extractZipEntry(bytes, entry);
-
     if (OFFICE_IMG_RE.test(entry.name) && data.byteLength > 8000) {
       try {
         const ext = entry.name.split('.').pop().toLowerCase();
-        // Preserve exact format/extension so XML relationships & [Content_Types].xml remain 100% valid!
         const outMime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
         const srcMime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : ext === 'bmp' ? 'image/bmp' : 'image/jpeg';
         const res = await compressRasterImage(new Blob([data], { type: srcMime }), presetKey, outMime, { maxDim, sharpen: true });
         const newBytes = new Uint8Array(await res.blob.arrayBuffer());
-        if (newBytes.byteLength < data.byteLength * 0.94) {
-          imgSaved += (data.byteLength - newBytes.byteLength);
-          imgsOptimized++;
-          data = newBytes;
-        }
+        if (newBytes.byteLength < data.byteLength * 0.94) { imgSaved += (data.byteLength - newBytes.byteLength); imgsOptimized++; data = newBytes; }
       } catch {}
     }
-
     const storeOnly = (isEpub && entry.name === 'mimetype') || /\.(jpe?g|webp|mp4|m4a|mp3)$/i.test(entry.name);
     outItems.push({ name: entry.name, data, storeOnly, modTime: entry.modTime, modDate: entry.modDate });
   }
-
   onProgress(0.93, 'Repacking document archive…');
-  const outBytes = await buildZip(outItems);
   const details = ['100% text, styles, slides, formulas & formatting preserved'];
   if (imgsOptimized > 0) details.push(`${imgsOptimized} embedded image${imgsOptimized > 1 ? 's' : ''} compressed (${fmtBytes(imgSaved)} saved)`);
   if (thumbsRemoved > 0) details.push('Removed embedded preview thumbnail');
   details.push('Re-compressed internal XML & metadata streams');
-
-  return {
-    blob: new Blob([outBytes], { type: file.type || 'application/octet-stream' }),
-    details
-  };
+  return { blob: new Blob([await buildZip(outItems)], { type: file.type || 'application/octet-stream' }), details };
 }
 
-/* ============================================================================
- * 7. SVG / HTML / JSON / XML / TEXT DOCUMENT OPTIMIZERS
- * ========================================================================== */
 function optimizeSVGText(src, presetKey) {
   const decimals = presetKey === 'small' ? 1 : presetKey === 'bal' ? 2 : 3;
-  let s = src;
-  s = s.replace(/<!--[\s\S]*?-->/g, '');
-  s = s.replace(/<\?xml[\s\S]*?\?>/gi, '');
-  s = s.replace(/<!DOCTYPE[\s\S]*?>/gi, '');
-  s = s.replace(/<metadata[\s\S]*?<\/metadata>/gi, '');
-  s = s.replace(/\s+(?:xmlns:)?(?:inkscape|sodipodi|sketch|illustrator|adobe):?[a-zA-Z0-9_-]*="[^"]*"/g, '');
-  s = s.replace(/<sodipodi:namedview[\s\S]*?(?:\/>|<\/sodipodi:namedview>)/gi, '');
-  // Trim redundant trailing float precision in path data & coordinates
-  s = s.replace(/(\d+\.\d{3,})/g, m => {
-    const n = Number(parseFloat(m).toFixed(decimals));
-    return String(n);
-  });
-  s = s.replace(/>\s+</g, '><').replace(/\s{2,}/g, ' ').trim();
-  return s;
+  return src.replace(/<!--[\s\S]*?-->/g, '').replace(/<\?xml[\s\S]*?\?>/gi, '').replace(/<!DOCTYPE[\s\S]*?>/gi, '')
+    .replace(/<metadata[\s\S]*?<\/metadata>/gi, '').replace(/\s+(?:xmlns:)?(?:inkscape|sodipodi|sketch|illustrator|adobe):?[a-zA-Z0-9_-]*="[^"]*"/g, '')
+    .replace(/<sodipodi:namedview[\s\S]*?(?:\/>|<\/sodipodi:namedview>)/gi, '')
+    .replace(/(\d+\.\d{3,})/g, m => String(Number(parseFloat(m).toFixed(decimals))))
+    .replace(/>\s+</g, '><').replace(/\s{2,}/g, ' ').trim();
 }
 
 function optimizeTextDoc(text, ext, presetKey) {
   if (ext === 'svg') return { text: optimizeSVGText(text, presetKey), note: 'Stripped editor metadata, comments & excess coordinate decimals' };
-  if (ext === 'json') {
-    try {
-      return { text: JSON.stringify(JSON.parse(text)), note: 'Lossless JSON minification (100% identical data)' };
-    } catch {
-      return { text: text.trim(), note: 'Trimmed trailing whitespace' };
-    }
-  }
+  if (ext === 'json') { try { return { text: JSON.stringify(JSON.parse(text)), note: 'Lossless JSON minification (100% identical data)' }; } catch { return { text: text.trim(), note: 'Trimmed trailing whitespace' }; } }
   if (ext === 'html' || ext === 'htm') {
     const preserved = [];
-    let s = text.replace(/<(pre|code|textarea|script|style)\b[\s\S]*?<\/\1>/gi, m => {
-      preserved.push(m);
-      return `__PINCH_KEEP_${preserved.length - 1}__`;
-    });
-    s = s.replace(/<!--(?!\[if)[\s\S]*?-->/g, '');
-    s = s.replace(/>\s+</g, '><').replace(/[ \t]{2,}/g, ' ').trim();
+    let s = text.replace(/<(pre|code|textarea|script|style)\b[\s\S]*?<\/\1>/gi, m => { preserved.push(m); return `__PINCH_KEEP_${preserved.length - 1}__`; });
+    s = s.replace(/<!--(?!\[if)[\s\S]*?-->/g, '').replace(/>\s+</g, '><').replace(/[ \t]{2,}/g, ' ').trim();
     s = s.replace(/__PINCH_KEEP_(\d+)__/g, (_, i) => preserved[Number(i)]);
     return { text: s, note: 'Minified HTML comments & whitespace while preserving scripts, styles & code blocks' };
   }
-  if (ext === 'xml') {
-    const s = text.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><').trim();
-    return { text: s, note: 'Removed XML comments and redundant indentation' };
-  }
-  const s = text.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
-  return { text: s, note: 'Cleaned trailing spaces and excessive blank lines' };
+  if (ext === 'xml') return { text: text.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><').trim(), note: 'Removed XML comments and redundant indentation' };
+  return { text: text.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim(), note: 'Cleaned trailing spaces and excessive blank lines' };
 }
 
-/* ============================================================================
- * 8. VIDEO ENGINE (Perceptual BPP Co-Optimization + Silent Audio Capture + Cancel)
- * ========================================================================== */
 const VID_PRESETS = {
   small: { maxEdge: 1280, fps: 24, bpp: 0.062, fac: 0.34, abps: 64e3,  desc: 'Compact 720p max @ 24fps — tiny file, smooth playback.' },
   bal:   { maxEdge: 1920, fps: 30, bpp: 0.085, fac: 0.56, abps: 96e3,  desc: 'Sharp up to 1080p @ 30fps — ideal for sharing & uploading.' },
@@ -2068,125 +1683,72 @@ const VID_PRESETS = {
 };
 
 function calcVideoParams(file, vw, vh, dur, presetKey, opts = {}) {
-  const p = VID_PRESETS[presetKey];
-  const maxEdge = opts.vidRes === 'orig' ? Infinity : (opts.vidRes || p.maxEdge);
-  const fps = opts.vidFps || p.fps;
+  const p = VID_PRESETS[presetKey], maxEdge = opts.vidRes === 'orig' ? Infinity : (opts.vidRes || p.maxEdge), fps = opts.vidFps || p.fps;
   const scale = Math.min(1, maxEdge / Math.max(vw || 1280, vh || 720));
-  const w = Math.max(2, Math.round((vw || 1280) * scale) & ~1);
-  const h = Math.max(2, Math.round((vh || 720) * scale) & ~1);
-  const srcBps = dur > 0 ? (file.size * 8) / dur : 8e6;
-  const targetVbps = Math.max(280e3, Math.min(p.bpp * w * h * fps, srcBps * p.fac));
-  const abps = opts.muteAudio ? 0 : p.abps;
-  const estBytes = dur > 0 ? Math.min(file.size, ((targetVbps + abps) * dur) / 8) : 0;
+  const w = Math.max(2, Math.round((vw || 1280) * scale) & ~1), h = Math.max(2, Math.round((vh || 720) * scale) & ~1);
+  const srcBps = dur > 0 ? (file.size * 8) / dur : 8e6, targetVbps = Math.max(280e3, Math.min(p.bpp * w * h * fps, srcBps * p.fac));
+  const abps = opts.muteAudio ? 0 : p.abps, estBytes = dur > 0 ? Math.min(file.size, ((targetVbps + abps) * dur) / 8) : 0;
   return { w, h, fps, vbps: Math.round(targetVbps), abps, estBytes };
 }
 
 async function compressVideo(file, presetKey, fmtObj, opts, onProgress, signal) {
-  const objUrl = URL.createObjectURL(file);
-  const v = document.createElement('video');
-  v.src = objUrl;
-  v.playsInline = true;
-  v.preload = 'auto';
-  v.crossOrigin = 'anonymous';
-
+  const objUrl = URL.createObjectURL(file), v = document.createElement('video');
+  v.src = objUrl; v.playsInline = true; v.preload = 'auto'; v.crossOrigin = 'anonymous';
   let ac = null, raf = 0, rec = null;
   try {
-    await new Promise((ok, no) => {
-      v.onloadedmetadata = ok;
-      v.onerror = () => no(new Error('This video codec cannot be decoded in your browser.'));
-    });
-
+    await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error('This video codec cannot be decoded in your browser.')); });
     const params = calcVideoParams(file, v.videoWidth, v.videoHeight, v.duration, presetKey, opts);
-    const canvas = document.createElement('canvas');
-    canvas.width = params.w; canvas.height = params.h;
-    const ctx = canvas.getContext('2d', { alpha: false });
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-
+    const canvas = document.createElement('canvas'); canvas.width = params.w; canvas.height = params.h;
+    const ctx = canvas.getContext('2d', { alpha: false }); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     const outStream = canvas.captureStream(params.fps);
     let capturedAudio = false;
-
     if (!opts.muteAudio) {
       try {
         ac = opts.audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         if (ac.state === 'suspended') await ac.resume();
-        const src = ac.createMediaElementSource(v);
-        const dest = ac.createMediaStreamDestination();
-        src.connect(dest); // Routed to recorder only — stays silent during encoding!
-        dest.stream.getAudioTracks().forEach(t => { outStream.addTrack(t); capturedAudio = true; });
+        const src = ac.createMediaElementSource(v), dest = ac.createMediaStreamDestination();
+        src.connect(dest); dest.stream.getAudioTracks().forEach(t => { outStream.addTrack(t); capturedAudio = true; });
       } catch {}
-    } else {
-      v.muted = true;
-    }
+    } else v.muted = true;
 
-    const chunks = [];
-    const recOpts = { mimeType: fmtObj.mime, videoBitsPerSecond: params.vbps };
+    const chunks = [], recOpts = { mimeType: fmtObj.mime, videoBitsPerSecond: params.vbps };
     if (capturedAudio && params.abps > 0) recOpts.audioBitsPerSecond = params.abps;
     rec = new MediaRecorder(outStream, recOpts);
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-
     const startTime = performance.now();
     const donePromise = new Promise((resolve, reject) => {
       rec.onstop = () => resolve();
       rec.onerror = e => reject(e.error || new Error('Video recording error'));
-      signal.onAbort = () => {
-        try { v.pause(); } catch {}
-        try { cancelAnimationFrame(raf); } catch {}
-        try { if (rec && rec.state !== 'inactive') rec.stop(); } catch {}
-        reject(new Error('CANCELLED'));
-      };
+      signal.onAbort = () => { try { v.pause(); } catch {} try { cancelAnimationFrame(raf); } catch {} try { if (rec && rec.state !== 'inactive') rec.stop(); } catch {} reject(new Error('CANCELLED')); };
     });
-
-    v.onended = () => {
-      cancelAnimationFrame(raf);
-      if (rec && rec.state !== 'inactive') rec.stop();
-    };
-
+    v.onended = () => { cancelAnimationFrame(raf); if (rec && rec.state !== 'inactive') rec.stop(); };
     await v.play();
     if (!opts.muteAudio && !capturedAudio) {
-      try {
-        const cs = v.captureStream ? v.captureStream() : (v.mozCaptureStream ? v.mozCaptureStream() : null);
-        if (cs) cs.getAudioTracks().forEach(t => { outStream.addTrack(t); capturedAudio = true; });
-      } catch {}
+      try { const cs = v.captureStream ? v.captureStream() : (v.mozCaptureStream ? v.mozCaptureStream() : null); if (cs) cs.getAudioTracks().forEach(t => { outStream.addTrack(t); capturedAudio = true; }); } catch {}
     }
-
     rec.start(400);
     const drawLoop = () => {
       if (signal.aborted) return;
       ctx.drawImage(v, 0, 0, params.w, params.h);
-      const frac = v.duration ? Math.min(0.99, v.currentTime / v.duration) : 0;
-      const elapsed = (performance.now() - startTime) / 1000;
+      const frac = v.duration ? Math.min(0.99, v.currentTime / v.duration) : 0, elapsed = (performance.now() - startTime) / 1000;
       const rem = frac > 0.03 ? Math.max(0, Math.round((elapsed / frac) - elapsed)) : Math.max(0, Math.round(v.duration - v.currentTime));
       onProgress(frac, `Encoding ${params.w}×${params.h} @ ${params.fps}fps · ~${rem}s remaining`);
       if (!v.ended && !v.paused) raf = requestAnimationFrame(drawLoop);
     };
     drawLoop();
     await donePromise;
-
     const blob = new Blob(chunks, { type: fmtObj.mime.split(';')[0] });
     const details = [`Encoded at ${params.w}×${params.h} · ${params.fps}fps · ${(params.vbps / 1e6).toFixed(2)} Mbps`];
     if (opts.muteAudio) details.push('Audio track removed for extra space savings');
     else if (capturedAudio) details.push(`Audio preserved (${Math.round(params.abps / 1000)} kbps)`);
     return { blob, details, audioLost: !opts.muteAudio && !capturedAudio };
   } finally {
-    cancelAnimationFrame(raf);
-    try { v.pause(); v.src = ''; } catch {}
-    if (ac) { try { ac.close(); } catch {} }
-    URL.revokeObjectURL(objUrl);
+    cancelAnimationFrame(raf); try { v.pause(); v.src = ''; } catch {} if (ac) { try { ac.close(); } catch {} } URL.revokeObjectURL(objUrl);
   }
 }
 
-/* ============================================================================
- * 9. FORMAT CAPABILITY DETECTION & FILE CLASSIFICATION
- * ========================================================================== */
-const canEncodeImage = mime => {
-  try { return document.createElement('canvas').toDataURL(mime).startsWith('data:' + mime); }
-  catch { return false; }
-};
-const pickMediaMime = list => {
-  if (typeof MediaRecorder === 'undefined') return null;
-  return list.find(m => MediaRecorder.isTypeSupported(m)) || null;
-};
+const canEncodeImage = mime => { try { return document.createElement('canvas').toDataURL(mime).startsWith('data:' + mime); } catch { return false; } };
+const pickMediaMime = list => (typeof MediaRecorder === 'undefined') ? null : (list.find(m => MediaRecorder.isTypeSupported(m)) || null);
 
 const IMG_FORMATS = [
   { id: 'webp', label: 'WebP', sub: 'Smallest', mime: 'image/webp', ext: 'webp' },
@@ -2215,78 +1777,88 @@ function classifyFile(f) {
   return { kind: 'other', ext: ext || 'bin', label: 'File' };
 }
 
-/* ============================================================================
- * 10. APPLICATION STATE & UI CONTROLLER
- * ========================================================================== */
-const state = {
-  files: [],       // [{ file, info, meta }]
-  preset: 'bal',
-  fmtId: null,
-  opts: {},        // fine-tune overrides
-  cache: {},       // single-file image estimate cache
-  estToken: 0,
-  previewUrl: null,
-  resultUrls: [],
-  cancelSignal: null
-};
-
+const state = { files: [], preset: 'bal', fmtId: null, opts: {}, cache: {}, estToken: 0, previewUrl: null, resultUrls: [], cancelSignal: null };
 const showStep = id => ['s1', 's2', 's3', 's4'].forEach(k => $('#' + k).classList.toggle('hide', k !== id));
-const showToast = (elId, msg) => {
-  const el = $('#' + elId);
-  if (!msg) { el.classList.add('hide'); el.textContent = ''; }
-  else { el.textContent = msg; el.classList.remove('hide'); }
-};
-
-function clearResultUrls() {
-  for (const u of state.resultUrls) URL.revokeObjectURL(u);
-  state.resultUrls = [];
-}
-
+const showToast = (elId, msg) => { const el = $('#' + elId); if (!msg) { el.classList.add('hide'); el.textContent = ''; } else { el.textContent = msg; el.classList.remove('hide'); } };
+function clearResultUrls() { for (const u of state.resultUrls) URL.revokeObjectURL(u); state.resultUrls = []; }
 function resetAll() {
   clearResultUrls();
   if (state.previewUrl) { URL.revokeObjectURL(state.previewUrl); state.previewUrl = null; }
-  state.files = [];
-  state.cache = {};
-  state.opts = {};
-  $('#inp').value = '';
-  $('#addMoreInp').value = '';
-  showToast('s1Toast', '');
-  showToast('s2Toast', '');
+  state.files = []; state.cache = {}; state.opts = {};
+  $('#inp').value = ''; $('#addMoreInp').value = '';
+  showToast('s1Toast', ''); showToast('s2Toast', '');
   showStep('s1');
 }
 
 /* Theme toggle */
 const ICON_MOON = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 const ICON_SUN  = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-function applyTheme(t) {
-  root.setAttribute('data-theme', t);
-  $('#themeBtn').innerHTML = t === 'dark' ? ICON_SUN : ICON_MOON;
-  try { localStorage.setItem('pinch-theme', t); } catch {}
-}
-let savedTheme = null;
-try { savedTheme = localStorage.getItem('pinch-theme'); } catch {}
+function applyTheme(t) { root.setAttribute('data-theme', t); $('#themeBtn').innerHTML = t === 'dark' ? ICON_SUN : ICON_MOON; try { localStorage.setItem('pinch-theme', t); } catch {} }
+let savedTheme = null; try { savedTheme = localStorage.getItem('pinch-theme'); } catch {}
 applyTheme(savedTheme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'));
 $('#themeBtn').onclick = () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-$('#brandHome').onclick = () => { if (!$('#s3').classList.contains('hide')) return; resetAll(); };
+$('#brandHome').onclick = e => { e.preventDefault(); if (!$('#s3').classList.contains('hide')) return; resetAll(); };
 
-/* Drag & Drop */
-const drop = $('#drop');
-$('#inp').onchange = e => { if (e.target.files.length) loadFiles(Array.from(e.target.files)); };
+/* Supported Formats Modal */
+const infoModal = $('#infoModal');
+const openInfoModal = e => { if (e) e.stopPropagation(); infoModal.classList.remove('hide'); };
+const closeInfoModal = () => infoModal.classList.add('hide');
+$('#infoBtn').onclick = openInfoModal;
+$('#infoLink').onclick = openInfoModal;
+$('#closeModal').onclick = closeInfoModal;
+infoModal.addEventListener('click', e => { if (e.target === infoModal) closeInfoModal(); });
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && !infoModal.classList.contains('hide')) closeInfoModal(); });
+
+/* Upload Drop Zone, Choose Button & Clipboard Paste */
+const drop = $('#drop'), inp = $('#inp');
+$('#chooseBtn').onclick = e => { e.stopPropagation(); inp.click(); };
+drop.addEventListener('click', e => {
+  if (e.target.closest('button, a, input')) return;
+  inp.click();
+});
+inp.onchange = e => { if (e.target.files.length) loadFiles(Array.from(e.target.files)); };
 $('#addMoreInp').onchange = e => { if (e.target.files.length) loadFiles([...state.files.map(x => x.file), ...Array.from(e.target.files)]); };
 ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('on'); }));
 ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('on'); }));
-drop.addEventListener('drop', e => {
-  const fl = Array.from(e.dataTransfer?.files || []);
-  if (fl.length) loadFiles(fl);
+drop.addEventListener('drop', e => { const fl = Array.from(e.dataTransfer?.files || []); if (fl.length) loadFiles(fl); });
+
+$('#pasteBtn').onclick = async e => {
+  e.stopPropagation();
+  showToast('s1Toast', '');
+  if (!navigator.clipboard || !navigator.clipboard.read) {
+    showToast('s1Toast', 'Press Ctrl+V (or ⌘+V on Mac) anywhere on the page to paste a copied image or file.');
+    return;
+  }
+  try {
+    const items = await navigator.clipboard.read();
+    const files = [];
+    for (const item of items) {
+      const imgType = item.types.find(t => t.startsWith('image/'));
+      if (imgType) {
+        const blob = await item.getType(imgType);
+        const ext = imgType.split('/')[1].replace('jpeg', 'jpg').replace('svg+xml', 'svg');
+        files.push(new File([blob], `pasted-image.${ext}`, { type: imgType }));
+      }
+    }
+    if (files.length) loadFiles(files);
+    else showToast('s1Toast', 'No image or file found on your clipboard. Copy one first, or press Ctrl+V / ⌘+V.');
+  } catch {
+    showToast('s1Toast', 'Clipboard access was blocked — press Ctrl+V (or ⌘+V on Mac) anywhere on the page to paste directly.');
+  }
+};
+
+window.addEventListener('paste', e => {
+  if (!$('#s3').classList.contains('hide')) return;
+  const dt = e.clipboardData;
+  if (!dt) return;
+  const fl = Array.from(dt.files || []);
+  if (fl.length) { e.preventDefault(); loadFiles(fl); }
 });
 
 async function loadFiles(fileList) {
-  showToast('s1Toast', '');
-  showToast('s2Toast', '');
-  clearResultUrls();
+  showToast('s1Toast', ''); showToast('s2Toast', ''); clearResultUrls();
   if (state.previewUrl) { URL.revokeObjectURL(state.previewUrl); state.previewUrl = null; }
-  state.cache = {};
-  state.opts = {};
+  state.cache = {}; state.opts = {};
   state.files = fileList.map(f => ({ file: f, info: classifyFile(f), meta: {} }));
 
   const isBatch = state.files.length > 1;
@@ -2297,84 +1869,50 @@ async function loadFiles(fileList) {
   $('#advToggle').setAttribute('aria-expanded', 'false');
 
   if (isBatch) {
-    renderBatchList();
-    renderAdvancedOptions('batch');
+    renderBatchList(); renderAdvancedOptions('batch');
     $('#goLabel').textContent = `Press & shrink ${state.files.length} files`;
-    setPreset('bal');
-    showStep('s2');
-    runEstimates();
-    return;
+    setPreset('bal'); showStep('s2'); runEstimates(); return;
   }
 
-  const item = state.files[0];
-  const { file, info } = item;
-  $('#fn').textContent = file.name;
-  $('#fm').textContent = fmtBytes(file.size);
-  $('#fKindBadge').textContent = info.label;
-  $('#fKindBadge').className = 'f-tag';
-  $('#fExtra').textContent = '';
+  const item = state.files[0], { file, info } = item;
+  $('#fn').textContent = file.name; $('#fm').textContent = fmtBytes(file.size);
+  $('#fKindBadge').textContent = info.label; $('#fKindBadge').className = 'f-tag'; $('#fExtra').textContent = '';
 
   const tImg = $('#thumbImg'), tVid = $('#thumbVid'), tDoc = $('#thumbDoc');
   tImg.classList.add('hide'); tVid.classList.add('hide'); tDoc.classList.add('hide');
 
   if (info.kind === 'image' || info.kind === 'svg') {
-    state.previewUrl = URL.createObjectURL(file);
-    tImg.src = state.previewUrl;
-    tImg.classList.remove('hide');
-    tImg.onload = () => {
-      if (tImg.naturalWidth) {
-        item.meta.w = tImg.naturalWidth; item.meta.h = tImg.naturalHeight;
-        $('#fExtra').textContent = `${tImg.naturalWidth} × ${tImg.naturalHeight} px`;
-      }
-    };
+    state.previewUrl = URL.createObjectURL(file); tImg.src = state.previewUrl; tImg.classList.remove('hide');
+    tImg.onload = () => { if (tImg.naturalWidth) { item.meta.w = tImg.naturalWidth; item.meta.h = tImg.naturalHeight; $('#fExtra').textContent = `${tImg.naturalWidth} × ${tImg.naturalHeight} px`; } };
   } else if (info.kind === 'video') {
-    state.previewUrl = URL.createObjectURL(file);
-    tVid.src = state.previewUrl + '#t=0.4';
-    tVid.classList.remove('hide');
+    state.previewUrl = URL.createObjectURL(file); tVid.src = state.previewUrl + '#t=0.4'; tVid.classList.remove('hide');
     tVid.onloadedmetadata = () => {
-      item.meta.dur = tVid.duration;
-      item.meta.w = tVid.videoWidth;
-      item.meta.h = tVid.videoHeight;
+      item.meta.dur = tVid.duration; item.meta.w = tVid.videoWidth; item.meta.h = tVid.videoHeight;
       const mins = Math.floor(tVid.duration / 60), secs = Math.round(tVid.duration % 60);
       $('#fExtra').textContent = `${tVid.videoWidth}×${tVid.videoHeight} · ${mins ? mins + 'm ' : ''}${secs}s`;
       runEstimates();
     };
   } else {
-    $('#thumbExt').textContent = info.ext.toUpperCase().slice(0, 5);
-    tDoc.classList.remove('hide');
+    $('#thumbExt').textContent = info.ext.toUpperCase().slice(0, 5); tDoc.classList.remove('hide');
   }
 
-  renderFormatPills(info);
-  renderAdvancedOptions(info.kind);
+  renderFormatPills(info); renderAdvancedOptions(info.kind);
   $('#goLabel').textContent = info.kind === 'video' ? 'Compress video' : (info.kind === 'image' || info.kind === 'svg') ? 'Compress image' : 'Compress document';
-  setPreset('bal');
-  showStep('s2');
+  setPreset('bal'); showStep('s2');
 
-  // Deep pre-scan for documents
   if (info.kind === 'pdf') {
     $('#fExtra').textContent = 'Inspecting PDF pages & images…';
     try {
-      const m = await inspectPDF(file);
-      item.meta = m;
-      if (m.encrypted) {
-        $('#fKindBadge').textContent = 'Encrypted PDF';
-        $('#fKindBadge').className = 'f-tag warn';
-        $('#fExtra').textContent = 'Password-protected — switch to ZIP Archive or unlock first';
-      } else {
-        $('#fExtra').textContent = `${m.pages || '?'} page${m.pages === 1 ? '' : 's'} · ${m.images} embedded image${m.images === 1 ? '' : 's'} (${fmtBytes(m.imageBytes)})`;
-      }
-    } catch {
-      $('#fExtra').textContent = 'PDF ready for optimization';
-    }
+      const m = await inspectPDF(file); item.meta = m;
+      if (m.encrypted) { $('#fKindBadge').textContent = 'Encrypted PDF'; $('#fKindBadge').className = 'f-tag warn'; $('#fExtra').textContent = 'Password-protected — switch to ZIP Archive or unlock first'; }
+      else $('#fExtra').textContent = `${m.pages || '?'} page${m.pages === 1 ? '' : 's'} · ${m.images} embedded image${m.images === 1 ? '' : 's'} (${fmtBytes(m.imageBytes)})`;
+    } catch { $('#fExtra').textContent = 'PDF ready for optimization'; }
   } else if (info.kind === 'office') {
     $('#fExtra').textContent = 'Inspecting embedded media…';
     try {
-      const m = await inspectOfficeDoc(file);
-      item.meta = m;
+      const m = await inspectOfficeDoc(file); item.meta = m;
       $('#fExtra').textContent = `${m.images} embedded image${m.images === 1 ? '' : 's'} (${fmtBytes(m.imageBytes)}) · ${m.entries} internal files`;
-    } catch {
-      $('#fExtra').textContent = 'Document archive ready';
-    }
+    } catch { $('#fExtra').textContent = 'Document archive ready'; }
   }
   runEstimates();
 }
@@ -2392,12 +1930,9 @@ function renderBatchList() {
   `).join('');
 }
 $('#batchList').onclick = e => {
-  const b = e.target.closest('[data-rm]');
-  if (!b) return;
-  const idx = Number(b.dataset.rm);
-  state.files.splice(idx, 1);
-  if (state.files.length === 0) resetAll();
-  else loadFiles(state.files.map(x => x.file));
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  state.files.splice(Number(b.dataset.rm), 1);
+  if (state.files.length === 0) resetAll(); else loadFiles(state.files.map(x => x.file));
 };
 
 function getFormatsFor(info) {
@@ -2408,112 +1943,54 @@ function getFormatsFor(info) {
     { id: 'png', label: 'PNG', sub: '8-bit sharp', mime: 'image/png', ext: 'png' }
   ];
   if (info.kind === 'video') return VID_FORMATS;
-  if (info.kind === 'pdf') return [
-    { id: 'pdf', label: 'Optimized PDF', sub: 'Text 100% crisp', ext: 'pdf' },
-    { id: 'zip', label: 'ZIP Archive', sub: 'Lossless wrap', ext: 'zip' }
-  ];
-  if (info.kind === 'office') return [
-    { id: 'office', label: 'Optimized ' + info.ext.toUpperCase(), sub: 'Same format', ext: info.ext },
-    { id: 'zip', label: 'ZIP Archive', sub: 'Extra wrap', ext: 'zip' }
-  ];
-  if (info.kind === 'text') return [
-    { id: 'text', label: 'Minified ' + info.ext.toUpperCase(), sub: 'In-place', ext: info.ext },
-    { id: 'zip', label: 'ZIP Archive', sub: 'Smallest size', ext: 'zip' }
-  ];
+  if (info.kind === 'pdf') return [{ id: 'pdf', label: 'Optimized PDF', sub: 'Text 100% crisp', ext: 'pdf' }, { id: 'zip', label: 'ZIP Archive', sub: 'Lossless wrap', ext: 'zip' }];
+  if (info.kind === 'office') return [{ id: 'office', label: 'Optimized ' + info.ext.toUpperCase(), sub: 'Same format', ext: info.ext }, { id: 'zip', label: 'ZIP Archive', sub: 'Extra wrap', ext: 'zip' }];
+  if (info.kind === 'text') return [{ id: 'text', label: 'Minified ' + info.ext.toUpperCase(), sub: 'In-place', ext: info.ext }, { id: 'zip', label: 'ZIP Archive', sub: 'Smallest size', ext: 'zip' }];
   return [{ id: 'zip', label: 'ZIP Archive', sub: 'Lossless', ext: 'zip' }];
 }
 
 function renderFormatPills(info) {
   const list = getFormatsFor(info);
-  // Smart default: WebP for photos, PNG 8-bit for PNGs if user wants PNG or WebP (WebP is default smallest!)
   state.fmtId = list[0]?.id || 'zip';
-  $('#fmtRow').innerHTML = list.map(f => `
-    <button type="button" data-f="${f.id}" class="${f.id === state.fmtId ? 'sel' : ''}">
-      <span>${f.label}</span><small>${f.sub}</small>
-    </button>
-  `).join('');
+  $('#fmtRow').innerHTML = list.map(f => `<button type="button" data-f="${f.id}" class="${f.id === state.fmtId ? 'sel' : ''}"><span>${f.label}</span><small>${f.sub}</small></button>`).join('');
 }
-
 $('#fmtRow').onclick = e => {
-  const b = e.target.closest('button');
-  if (!b) return;
+  const b = e.target.closest('button'); if (!b) return;
   state.fmtId = b.dataset.f;
   $$('#fmtRow button').forEach(x => x.classList.toggle('sel', x === b));
-  state.cache = {};
-  updateHint();
-  runEstimates();
+  state.cache = {}; updateHint(); runEstimates();
 };
 
 function renderAdvancedOptions(kind) {
   const panel = $('#advPanel');
   if (kind === 'image' || kind === 'svg') {
     panel.innerHTML = `
-      <div class="opt-row">
-        <label for="optMaxDim">Max width / height</label>
-        <select id="optMaxDim">
-          <option value="auto">Auto (by preset)</option>
-          <option value="orig">Keep original dimensions</option>
-          <option value="2560">2560 px (QHD)</option>
-          <option value="1920">1920 px (Full HD)</option>
-          <option value="1280">1280 px (Web)</option>
-        </select>
+      <div class="opt-row"><label for="optMaxDim">Max width / height</label>
+        <select id="optMaxDim"><option value="auto">Auto (by preset)</option><option value="orig">Keep original dimensions</option><option value="2560">2560 px (QHD)</option><option value="1920">1920 px (Full HD)</option><option value="1280">1280 px (Web)</option></select>
       </div>
-      <div class="opt-row">
-        <label for="optSharp">Crispness sharpening on resize</label>
-        <label class="switch"><input type="checkbox" id="optSharp" checked><span class="track"></span></label>
-      </div>
+      <div class="opt-row"><label for="optSharp">Crispness sharpening on resize</label><label class="switch"><input type="checkbox" id="optSharp" checked><span class="track"></span></label></div>
     `;
-    $('#optMaxDim').onchange = e => {
-      const v = e.target.value;
-      state.opts.maxDim = v === 'auto' ? undefined : (v === 'orig' ? 'orig' : Number(v));
-      state.cache = {};
-      runEstimates();
-    };
+    $('#optMaxDim').onchange = e => { const v = e.target.value; state.opts.maxDim = v === 'auto' ? undefined : (v === 'orig' ? 'orig' : Number(v)); state.cache = {}; runEstimates(); };
     $('#optSharp').onchange = e => { state.opts.sharpen = e.target.checked; state.cache = {}; runEstimates(); };
   } else if (kind === 'video') {
     panel.innerHTML = `
-      <div class="opt-row">
-        <label for="optVidRes">Max resolution</label>
-        <select id="optVidRes">
-          <option value="auto">Auto (by preset)</option>
-          <option value="orig">Keep original resolution</option>
-          <option value="1920">1080p Full HD</option>
-          <option value="1280">720p HD</option>
-          <option value="854">480p Compact</option>
-        </select>
+      <div class="opt-row"><label for="optVidRes">Max resolution</label>
+        <select id="optVidRes"><option value="auto">Auto (by preset)</option><option value="orig">Keep original resolution</option><option value="1920">1080p Full HD</option><option value="1280">720p HD</option><option value="854">480p Compact</option></select>
       </div>
-      <div class="opt-row">
-        <label for="optVidFps">Frame rate</label>
-        <select id="optVidFps">
-          <option value="auto">Auto (by preset)</option>
-          <option value="30">30 fps</option>
-          <option value="24">24 fps (smaller)</option>
-        </select>
+      <div class="opt-row"><label for="optVidFps">Frame rate</label>
+        <select id="optVidFps"><option value="auto">Auto (by preset)</option><option value="30">30 fps</option><option value="24">24 fps (smaller)</option></select>
       </div>
-      <div class="opt-row">
-        <label for="optMute">Remove audio track</label>
-        <label class="switch"><input type="checkbox" id="optMute"><span class="track"></span></label>
-      </div>
+      <div class="opt-row"><label for="optMute">Remove audio track</label><label class="switch"><input type="checkbox" id="optMute"><span class="track"></span></label></div>
     `;
     $('#optVidRes').onchange = e => { const v = e.target.value; state.opts.vidRes = v === 'auto' ? undefined : (v === 'orig' ? 'orig' : Number(v)); runEstimates(); };
     $('#optVidFps').onchange = e => { const v = e.target.value; state.opts.vidFps = v === 'auto' ? undefined : Number(v); runEstimates(); };
     $('#optMute').onchange = e => { state.opts.muteAudio = e.target.checked; runEstimates(); };
   } else {
     panel.innerHTML = `
-      <div class="opt-row">
-        <label for="optDocPx">Embedded image resolution</label>
-        <select id="optDocPx">
-          <option value="auto">Auto (by preset)</option>
-          <option value="orig">Keep original resolution</option>
-          <option value="2200">High (~220 DPI)</option>
-          <option value="1550">Balanced (~150 DPI)</option>
-          <option value="1050">Compact (~110 DPI)</option>
-        </select>
+      <div class="opt-row"><label for="optDocPx">Embedded image resolution</label>
+        <select id="optDocPx"><option value="auto">Auto (by preset)</option><option value="orig">Keep original resolution</option><option value="2200">High (~220 DPI)</option><option value="1550">Balanced (~150 DPI)</option><option value="1050">Compact (~110 DPI)</option></select>
       </div>
-      <div class="opt-row">
-        <label for="optStripMeta">Strip metadata &amp; preview thumbnails</label>
-        <label class="switch"><input type="checkbox" id="optStripMeta" checked><span class="track"></span></label>
-      </div>
+      <div class="opt-row"><label for="optStripMeta">Strip metadata &amp; preview thumbnails</label><label class="switch"><input type="checkbox" id="optStripMeta" checked><span class="track"></span></label></div>
     `;
     $('#optDocPx').onchange = e => { const v = e.target.value; state.opts.docMaxPx = v === 'auto' ? undefined : (v === 'orig' ? 'orig' : Number(v)); runEstimates(); };
     $('#optStripMeta').onchange = e => { state.opts.stripMeta = e.target.checked; runEstimates(); };
@@ -2526,118 +2003,73 @@ $('#advToggle').onclick = () => {
   $('#advPanel').classList.toggle('hide', open);
 };
 
-function setPreset(p) {
-  state.preset = p;
-  $$('#seg button').forEach(b => b.classList.toggle('sel', b.dataset.p === p));
-  updateHint();
-}
+function setPreset(p) { state.preset = p; $$('#seg button').forEach(b => b.classList.toggle('sel', b.dataset.p === p)); updateHint(); }
 $('#seg').onclick = e => { const b = e.target.closest('button'); if (b) setPreset(b.dataset.p); };
 
 function updateHint() {
-  if (state.files.length > 1) {
-    $('#hint').textContent = 'Each file uses its ideal optimizer (WebP/PNG for images, VP9/H.264 for video, lossless-text compression for PDFs & Office docs).';
-    return;
-  }
+  if (state.files.length > 1) { $('#hint').textContent = 'Each file uses its ideal optimizer (WebP/PNG for images, VP9/H.264 for video, lossless-text compression for PDFs & Office docs).'; return; }
   const { info } = state.files[0];
-  if (state.fmtId === 'zip') {
-    $('#hint').textContent = 'Packages the file into a tightly deflated lossless .zip archive.';
-  } else if (info.kind === 'image') {
-    $('#hint').textContent = IMG_PRESETS[state.preset].desc + (state.fmtId === 'png' ? ' Uses 8-bit smart palette quantization with full transparency.' : '');
-  } else if (info.kind === 'svg') {
-    $('#hint').textContent = state.fmtId === 'svg' ? 'Removes editor metadata, comments, and excess decimal precision — 100% vector.' : IMG_PRESETS[state.preset].desc;
-  } else if (info.kind === 'video') {
-    $('#hint').textContent = VID_PRESETS[state.preset].desc + ' Videos encode in real time in your browser.';
-  } else if (info.kind === 'pdf') {
-    $('#hint').textContent = PDF_PRESETS[state.preset].desc;
-  } else if (info.kind === 'office') {
-    $('#hint').textContent = 'Compresses embedded photos & PNG graphics inside the document while keeping all text, slides, charts, and formulas intact.';
-  } else {
-    $('#hint').textContent = 'Optimizes document content cleanly without breaking structure.';
-  }
+  if (state.fmtId === 'zip') $('#hint').textContent = 'Packages the file into a tightly deflated lossless .zip archive.';
+  else if (info.kind === 'image') $('#hint').textContent = IMG_PRESETS[state.preset].desc + (state.fmtId === 'png' ? ' Uses 8-bit smart palette quantization with full transparency.' : '');
+  else if (info.kind === 'svg') $('#hint').textContent = state.fmtId === 'svg' ? 'Removes editor metadata, comments, and excess decimal precision — 100% vector.' : IMG_PRESETS[state.preset].desc;
+  else if (info.kind === 'video') $('#hint').textContent = VID_PRESETS[state.preset].desc + ' Videos encode in real time in your browser.';
+  else if (info.kind === 'pdf') $('#hint').textContent = PDF_PRESETS[state.preset].desc;
+  else if (info.kind === 'office') $('#hint').textContent = 'Compresses embedded photos & PNG graphics inside the document while keeping all text, slides, charts, and formulas intact.';
+  else $('#hint').textContent = 'Optimizes document content cleanly without breaking structure.';
 }
 
 async function runEstimates() {
-  const token = ++state.estToken;
-  const presets = ['small', 'bal', 'best'];
-  presets.forEach(k => {
-    $(`#seg [data-p="${k}"] .sz`).textContent = '…';
-    $(`#seg [data-p="${k}"] .p-pct`).textContent = '';
-  });
+  const token = ++state.estToken, presets = ['small', 'bal', 'best'];
+  presets.forEach(k => { $(`#seg [data-p="${k}"] .sz`).textContent = '…'; $(`#seg [data-p="${k}"] .p-pct`).textContent = ''; });
 
   if (state.files.length > 1) {
-    const total = state.files.reduce((s, x) => s + x.file.size, 0);
-    const mult = { small: 0.25, bal: 0.42, best: 0.68 };
+    const total = state.files.reduce((s, x) => s + x.file.size, 0), mult = { small: 0.25, bal: 0.42, best: 0.68 };
     $('#estNote').textContent = 'Estimated batch total';
-    presets.forEach(k => {
-      const est = total * mult[k];
-      $(`#seg [data-p="${k}"] .sz`).textContent = '~' + fmtBytes(est);
-      $(`#seg [data-p="${k}"] .p-pct`).textContent = `~${Math.round((1 - mult[k]) * 100)}% off`;
-    });
+    presets.forEach(k => { $(`#seg [data-p="${k}"] .sz`).textContent = '~' + fmtBytes(total * mult[k]); $(`#seg [data-p="${k}"] .p-pct`).textContent = `~${Math.round((1 - mult[k]) * 100)}% off`; });
     return;
   }
 
-  const item = state.files[0];
-  const { file, info, meta } = item;
+  const item = state.files[0], { file, info, meta } = item;
   $('#estNote').textContent = info.kind === 'image' ? 'Exact preview' : 'Estimated';
 
   for (const k of presets) {
     let est = 0;
-    if (state.fmtId === 'zip') {
-      const f = info.kind === 'text' ? 0.30 : 0.78;
-      est = file.size * f;
-    } else if (info.kind === 'image' || (info.kind === 'svg' && state.fmtId !== 'svg')) {
+    if (state.fmtId === 'zip') est = file.size * (info.kind === 'text' ? 0.30 : 0.78);
+    else if (info.kind === 'image' || (info.kind === 'svg' && state.fmtId !== 'svg')) {
       try {
         const fmtObj = getFormatsFor(info).find(x => x.id === state.fmtId);
         const res = await compressRasterImage(file, k, fmtObj.mime, state.opts);
         if (token !== state.estToken) return;
-        state.cache[k] = res;
-        est = res.blob.size;
+        state.cache[k] = res; est = res.blob.size;
       } catch { est = 0; }
     } else if (info.kind === 'svg' && state.fmtId === 'svg') {
-      const txt = await file.text();
-      if (token !== state.estToken) return;
-      const opt = optimizeSVGText(txt, k);
-      const blob = new Blob([opt], { type: 'image/svg+xml' });
-      state.cache[k] = { blob, details: ['Stripped editor metadata, comments & excess coordinate precision'] };
-      est = blob.size;
+      const txt = await file.text(); if (token !== state.estToken) return;
+      const blob = new Blob([optimizeSVGText(txt, k)], { type: 'image/svg+xml' });
+      state.cache[k] = { blob, details: ['Stripped editor metadata, comments & excess coordinate precision'] }; est = blob.size;
     } else if (info.kind === 'video') {
       if (meta.dur) est = calcVideoParams(file, meta.w, meta.h, meta.dur, k, state.opts).estBytes;
     } else if (info.kind === 'pdf' || info.kind === 'office') {
-      const imgB = meta.imageBytes || 0;
-      const nonImg = Math.max(0, file.size - imgB);
-      const ratio = { small: 0.16, bal: 0.28, best: 0.48 }[k];
+      const imgB = meta.imageBytes || 0, nonImg = Math.max(0, file.size - imgB), ratio = { small: 0.16, bal: 0.28, best: 0.48 }[k];
       est = imgB > 0 ? (nonImg * 0.90 + imgB * ratio) : (file.size * (k === 'small' ? 0.65 : k === 'bal' ? 0.75 : 0.85));
     } else if (info.kind === 'text') {
-      const txt = await file.text();
-      if (token !== state.estToken) return;
-      const opt = optimizeTextDoc(txt, info.ext, k);
-      const blob = new Blob([opt.text], { type: file.type || 'text/plain' });
-      state.cache[k] = { blob, details: [opt.note] };
-      est = blob.size;
+      const txt = await file.text(); if (token !== state.estToken) return;
+      const opt = optimizeTextDoc(txt, info.ext, k), blob = new Blob([opt.text], { type: file.type || 'text/plain' });
+      state.cache[k] = { blob, details: [opt.note] }; est = blob.size;
     }
 
     if (token !== state.estToken) return;
-    const szEl = $(`#seg [data-p="${k}"] .sz`);
-    const pctEl = $(`#seg [data-p="${k}"] .p-pct`);
+    const szEl = $(`#seg [data-p="${k}"] .sz`), pctEl = $(`#seg [data-p="${k}"] .p-pct`);
     if (est > 0) {
-      const isExact = Boolean(state.cache[k]);
-      szEl.textContent = (isExact ? '' : '~') + fmtBytes(est);
+      szEl.textContent = (state.cache[k] ? '' : '~') + fmtBytes(est);
       const pct = Math.round((1 - est / file.size) * 100);
       pctEl.textContent = pct > 0 ? `−${pct}%` : 'Already tiny';
-    } else {
-      szEl.textContent = '—';
-      pctEl.textContent = '';
-    }
+    } else { szEl.textContent = '—'; pctEl.textContent = ''; }
   }
 }
 
-/* ============================================================================
- * 11. COMPRESSION EXECUTION & RESULTS
- * ========================================================================== */
 function setProgress(frac, subText, stepText = '') {
   const pct = Math.max(0, Math.min(100, Math.round(frac * 100)));
-  $('#pb').style.width = pct + '%';
-  $('#progPct').textContent = pct + '%';
+  $('#pb').style.width = pct + '%'; $('#progPct').textContent = pct + '%';
   if (subText !== undefined) $('#progSub').textContent = subText;
   if (stepText !== undefined) $('#progStep').textContent = stepText;
 }
@@ -2645,281 +2077,141 @@ function setProgress(frac, subText, stepText = '') {
 $('#backBtn').onclick = resetAll;
 $('#againBtn').onclick = resetAll;
 $('#tweakBtn').onclick = () => { clearResultUrls(); showStep('s2'); };
-$('#cancelBtn').onclick = () => {
-  if (state.cancelSignal) {
-    state.cancelSignal.aborted = true;
-    if (state.cancelSignal.onAbort) state.cancelSignal.onAbort();
-  }
-};
+$('#cancelBtn').onclick = () => { if (state.cancelSignal) { state.cancelSignal.aborted = true; if (state.cancelSignal.onAbort) state.cancelSignal.onAbort(); } };
 
 async function compressOneItem(item, presetKey, explicitFmtId, opts, onProgress, signal, audioCtx) {
   const checkCancel = () => { if (signal.aborted) throw new Error('CANCELLED'); };
-  const { file, info } = item;
-  const fmtList = getFormatsFor(info);
-  const fmtId = explicitFmtId || fmtList[0].id;
-  const fmtObj = fmtList.find(x => x.id === fmtId) || fmtList[0];
+  const { file, info } = item, fmtList = getFormatsFor(info), fmtId = explicitFmtId || fmtList[0].id, fmtObj = fmtList.find(x => x.id === fmtId) || fmtList[0];
 
   if (fmtId === 'zip') {
     onProgress(0.25, 'Compressing into ZIP archive…');
-    const raw = new Uint8Array(await file.arrayBuffer());
-    checkCancel();
-    const zipped = await buildZip([{ name: file.name, data: raw }]);
-    onProgress(1, 'Done');
-    return {
-      blob: new Blob([zipped], { type: 'application/zip' }),
-      outName: file.name + '.zip',
-      outLabel: 'ZIP',
-      kind: 'doc',
-      details: ['Lossless Deflate ZIP archive — 100% bit-exact original file inside']
-    };
+    const raw = new Uint8Array(await file.arrayBuffer()); checkCancel();
+    const zipped = await buildZip([{ name: file.name, data: raw }]); onProgress(1, 'Done');
+    return { blob: new Blob([zipped], { type: 'application/zip' }), outName: file.name + '.zip', outLabel: 'ZIP', kind: 'doc', details: ['Lossless Deflate ZIP archive — 100% bit-exact original file inside'] };
   }
 
   const baseName = file.name.replace(/\.[^.]+$/, '');
-
   if (info.kind === 'image' || (info.kind === 'svg' && fmtId !== 'svg')) {
     onProgress(0.35, 'Optimizing image pixels & color palette…');
     const res = (!explicitFmtId ? null : state.cache[presetKey]) || await compressRasterImage(file, presetKey, fmtObj.mime, opts);
-    checkCancel();
-    onProgress(1, 'Done');
+    checkCancel(); onProgress(1, 'Done');
     const details = [`Output: ${res.width} × ${res.height} px (${fmtObj.label})`];
     if (res.width < res.origWidth) details.push(`Smoothly resized from ${res.origWidth} × ${res.origHeight} px with crispness sharpening`);
     details.push('Camera EXIF & hidden metadata stripped');
     return { blob: res.blob, outName: `${baseName}-pinched.${fmtObj.ext}`, outLabel: fmtObj.label, kind: 'image', details };
   }
-
   if (info.kind === 'svg') {
     onProgress(0.4, 'Cleaning SVG vector markup…');
-    const txt = await file.text();
-    const out = optimizeSVGText(txt, presetKey);
-    onProgress(1, 'Done');
-    return {
-      blob: new Blob([out], { type: 'image/svg+xml' }),
-      outName: `${baseName}-pinched.svg`,
-      outLabel: 'SVG',
-      kind: 'image',
-      details: ['100% vector curves preserved · stripped editor metadata & comments']
-    };
+    const out = optimizeSVGText(await file.text(), presetKey); onProgress(1, 'Done');
+    return { blob: new Blob([out], { type: 'image/svg+xml' }), outName: `${baseName}-pinched.svg`, outLabel: 'SVG', kind: 'image', details: ['100% vector curves preserved · stripped editor metadata & comments'] };
   }
-
   if (info.kind === 'video') {
     const res = await compressVideo(file, presetKey, fmtObj, { ...opts, audioCtx }, onProgress, signal);
-    return {
-      blob: res.blob,
-      outName: `${baseName}-pinched.${fmtObj.ext}`,
-      outLabel: fmtObj.label,
-      kind: 'video',
-      details: res.details,
-      warn: res.audioLost ? 'Audio track could not be captured by this browser for this video.' : ''
-    };
+    return { blob: res.blob, outName: `${baseName}-pinched.${fmtObj.ext}`, outLabel: fmtObj.label, kind: 'video', details: res.details, warn: res.audioLost ? 'Audio track could not be captured by this browser for this video.' : '' };
   }
-
   if (info.kind === 'pdf') {
     const res = await optimizePDF(file, presetKey, opts, onProgress, checkCancel);
     return { blob: res.blob, outName: `${baseName}-pinched.pdf`, outLabel: 'PDF', kind: 'doc', details: res.details };
   }
-
   if (info.kind === 'office') {
     const res = await optimizeOfficeDoc(file, presetKey, opts, onProgress, checkCancel);
     return { blob: res.blob, outName: `${baseName}-pinched.${info.ext}`, outLabel: info.ext.toUpperCase(), kind: 'doc', details: res.details };
   }
-
-  // Text / HTML / JSON / XML
   onProgress(0.45, 'Optimizing document text…');
-  const txt = await file.text();
-  const opt = optimizeTextDoc(txt, info.ext, presetKey);
-  onProgress(1, 'Done');
-  return {
-    blob: new Blob([opt.text], { type: file.type || 'text/plain' }),
-    outName: `${baseName}-pinched.${info.ext}`,
-    outLabel: info.ext.toUpperCase(),
-    kind: 'doc',
-    details: [opt.note]
-  };
+  const opt = optimizeTextDoc(await file.text(), info.ext, presetKey); onProgress(1, 'Done');
+  return { blob: new Blob([opt.text], { type: file.type || 'text/plain' }), outName: `${baseName}-pinched.${info.ext}`, outLabel: info.ext.toUpperCase(), kind: 'doc', details: [opt.note] };
 }
 
 $('#goBtn').onclick = async () => {
   showToast('s2Toast', '');
-  const signal = { aborted: false, onAbort: null };
-  state.cancelSignal = signal;
-
-  // Prepare AudioContext synchronously on user click if any video is present
+  const signal = { aborted: false, onAbort: null }; state.cancelSignal = signal;
   let audioCtx = null;
-  if (state.files.some(x => x.info.kind === 'video')) {
-    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch {}
-  }
-
-  showStep('s3');
-  setProgress(0, 'Starting compression…', '');
-  clearResultUrls();
+  if (state.files.some(x => x.info.kind === 'video')) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch {} }
+  showStep('s3'); setProgress(0, 'Starting compression…', ''); clearResultUrls();
 
   try {
     if (state.files.length === 1) {
       const item = state.files[0];
       $('#progTitle').textContent = `Shrinking ${item.info.label.toLowerCase()}…`;
-      const res = await compressOneItem(
-        item, state.preset, state.fmtId, state.opts,
-        (f, msg) => setProgress(f, msg, item.file.name),
-        signal, audioCtx
-      );
+      const res = await compressOneItem(item, state.preset, state.fmtId, state.opts, (f, msg) => setProgress(f, msg, item.file.name), signal, audioCtx);
       showSingleResult(item, res);
     } else {
-      const results = [];
-      let totalOrig = 0, totalNew = 0;
+      const results = []; let totalOrig = 0, totalNew = 0;
       $('#progTitle').textContent = `Shrinking ${state.files.length} files…`;
       for (let i = 0; i < state.files.length; i++) {
         if (signal.aborted) throw new Error('CANCELLED');
-        const item = state.files[i];
-        const base = i / state.files.length, span = 1 / state.files.length;
-        const res = await compressOneItem(
-          item, state.preset, null, state.opts,
-          (f, msg) => setProgress(base + f * span, msg, `File ${i + 1} of ${state.files.length}: ${item.file.name}`),
-          signal, audioCtx
-        );
-        // Keep original if compressed wasn't smaller in batch mode
+        const item = state.files[i], base = i / state.files.length, span = 1 / state.files.length;
+        const res = await compressOneItem(item, state.preset, null, state.opts, (f, msg) => setProgress(base + f * span, msg, `File ${i + 1} of ${state.files.length}: ${item.file.name}`), signal, audioCtx);
         const finalBlob = res.blob.size < item.file.size ? res.blob : item.file;
         const finalName = res.blob.size < item.file.size ? res.outName : item.file.name;
-        totalOrig += item.file.size;
-        totalNew += finalBlob.size;
+        totalOrig += item.file.size; totalNew += finalBlob.size;
         results.push({ item, blob: finalBlob, outName: finalName, keptOriginal: res.blob.size >= item.file.size });
       }
       setProgress(0.96, 'Bundling compressed files into .zip…', 'Finishing up');
-      const zipItems = [];
-      const usedNames = new Set();
+      const zipItems = [], usedNames = new Set();
       for (const r of results) {
-        let nm = r.outName;
-        let c = 2;
+        let nm = r.outName, c = 2;
         while (usedNames.has(nm)) nm = r.outName.replace(/(\.[^.]+)?$/, `-${c++}$1`);
         usedNames.add(nm);
         zipItems.push({ name: nm, data: new Uint8Array(await r.blob.arrayBuffer()), storeOnly: /\.(jpe?g|webp|png|mp4|webm|pdf|docx|pptx|xlsx|zip)$/i.test(nm) });
       }
-      const zipBytes = await buildZip(zipItems);
-      showBatchResult(results, new Blob([zipBytes], { type: 'application/zip' }), totalOrig, totalNew);
+      showBatchResult(results, new Blob([await buildZip(zipItems)], { type: 'application/zip' }), totalOrig, totalNew);
     }
   } catch (err) {
-    if (err && err.message === 'CANCELLED') {
-      showStep('s2');
-    } else {
-      showStep('s2');
-      showToast('s2Toast', (err && err.message) ? err.message : 'Could not compress this file in your browser. Try another format or level.');
-    }
-  } finally {
-    state.cancelSignal = null;
-  }
+    showStep('s2');
+    if (!err || err.message !== 'CANCELLED') showToast('s2Toast', (err && err.message) ? err.message : 'Could not compress this file in your browser. Try another format or level.');
+  } finally { state.cancelSignal = null; }
 };
 
 function showSingleResult(item, res) {
-  const outUrl = URL.createObjectURL(res.blob);
-  state.resultUrls.push(outUrl);
-
-  const origSize = item.file.size;
-  const newSize = res.blob.size;
-  const savedBytes = origSize - newSize;
-  const pct = Math.round((1 - newSize / origSize) * 100);
-
-  const big = $('#savedBig');
-  if (pct > 0) {
-    big.textContent = `${pct}% smaller`;
-    big.className = 'big num ok';
-  } else {
-    big.textContent = 'Already compact';
-    big.className = 'big num';
-  }
-
-  const origExt = item.info.ext.toUpperCase().replace('JPEG', 'JPG');
-  $('#origSz').textContent = `${fmtBytes(origSize)} (${origExt})`;
+  const outUrl = URL.createObjectURL(res.blob); state.resultUrls.push(outUrl);
+  const origSize = item.file.size, newSize = res.blob.size, savedBytes = origSize - newSize, pct = Math.round((1 - newSize / origSize) * 100);
+  const big = $('#savedBig'); big.textContent = pct > 0 ? `${pct}% smaller` : 'Already compact'; big.className = pct > 0 ? 'big num ok' : 'big num';
+  $('#origSz').textContent = `${fmtBytes(origSize)} (${item.info.ext.toUpperCase().replace('JPEG', 'JPG')})`;
   $('#newSz').textContent = `${fmtBytes(newSize)} (${res.outLabel})`;
-  const fillPct = Math.max(3, Math.min(100, Math.round((newSize / origSize) * 100)));
-  $('#cmpFill').style.width = fillPct + '%';
+  $('#cmpFill').style.width = Math.max(3, Math.min(100, Math.round((newSize / origSize) * 100))) + '%';
 
-  // Preview area
   const sw = $('#splitWrap'), rv = $('#rvid');
-  sw.classList.add('hide'); rv.classList.add('hide');
-  $('#bresList').classList.add('hide');
+  sw.classList.add('hide'); rv.classList.add('hide'); $('#bresList').classList.add('hide');
+  if (res.kind === 'image' && state.previewUrl) { $('#splitBefore').src = state.previewUrl; $('#splitAfter').src = outUrl; setSplitPos(50); sw.classList.remove('hide'); }
+  else if (res.kind === 'video') { rv.src = outUrl; rv.classList.remove('hide'); }
 
-  if (res.kind === 'image' && state.previewUrl) {
-    $('#splitBefore').src = state.previewUrl;
-    $('#splitAfter').src = outUrl;
-    setSplitPos(50);
-    sw.classList.remove('hide');
-  } else if (res.kind === 'video') {
-    rv.src = outUrl;
-    rv.classList.remove('hide');
-  }
+  const warnEl = $('#resWarn'), warnMsg = res.warn || (pct <= 0 ? 'This file is already tightly compressed — try "Ultra Small", switch to WebP, or use ZIP Archive.' : '');
+  warnEl.textContent = warnMsg; warnEl.classList.toggle('hide', !warnMsg);
 
-  // Warnings
-  const warnEl = $('#resWarn');
-  let warnMsg = res.warn || '';
-  if (pct <= 0) {
-    warnMsg = 'This file is already tightly compressed — try "Ultra Small", switch to WebP, or use ZIP Archive.';
-  }
-  warnEl.textContent = warnMsg;
-  warnEl.classList.toggle('hide', !warnMsg);
-
-  // Optimization breakdown
-  const detEl = $('#resDetails');
-  const lines = [...(res.details || [])];
+  const detEl = $('#resDetails'), lines = [...(res.details || [])];
   if (savedBytes > 0) lines.unshift(`Saved ${fmtBytes(savedBytes)} of storage space`);
-  if (lines.length) {
-    detEl.innerHTML = lines.map(t => `
-      <div class="res-detail-row">
-        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>${t}</span>
-      </div>
-    `).join('');
-    detEl.classList.remove('hide');
-  } else {
-    detEl.classList.add('hide');
-  }
+  detEl.innerHTML = lines.map(t => `<div class="res-detail-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>${t}</span></div>`).join('');
+  detEl.classList.toggle('hide', !lines.length);
 
-  const dl = $('#dlBtn');
-  dl.href = outUrl;
-  dl.download = res.outName;
+  const dl = $('#dlBtn'); dl.href = outUrl; dl.download = res.outName;
   $('#dlLabel').textContent = `Download ${res.outLabel} (${fmtBytes(newSize)})`;
   showStep('s4');
 }
 
 function showBatchResult(results, zipBlob, totalOrig, totalNew) {
-  const zipUrl = URL.createObjectURL(zipBlob);
-  state.resultUrls.push(zipUrl);
-
+  const zipUrl = URL.createObjectURL(zipBlob); state.resultUrls.push(zipUrl);
   const pct = Math.max(0, Math.round((1 - totalNew / totalOrig) * 100));
   $('#savedBig').textContent = pct > 0 ? `${pct}% smaller` : 'Batch complete';
   $('#savedBig').className = pct > 0 ? 'big num ok' : 'big num';
   $('#origSz').textContent = `${fmtBytes(totalOrig)} (${results.length} files)`;
   $('#newSz').textContent = fmtBytes(totalNew);
   $('#cmpFill').style.width = Math.max(4, Math.min(100, Math.round((totalNew / totalOrig) * 100))) + '%';
-
-  $('#splitWrap').classList.add('hide');
-  $('#rvid').classList.add('hide');
-  $('#resWarn').classList.add('hide');
-  $('#resDetails').classList.add('hide');
+  $('#splitWrap').classList.add('hide'); $('#rvid').classList.add('hide'); $('#resWarn').classList.add('hide'); $('#resDetails').classList.add('hide');
 
   const listEl = $('#bresList');
   listEl.innerHTML = results.map(r => {
-    const u = URL.createObjectURL(r.blob);
-    state.resultUrls.push(u);
+    const u = URL.createObjectURL(r.blob); state.resultUrls.push(u);
     const p = Math.round((1 - r.blob.size / r.item.file.size) * 100);
-    return `
-      <div class="bres-row">
-        <div class="bres-info">
-          <div class="bres-name" title="${r.outName.replace(/"/g, '&quot;')}">${r.outName}</div>
-          <div class="bres-meta num">${fmtBytes(r.item.file.size)} → ${fmtBytes(r.blob.size)}${r.keptOriginal ? ' (original kept)' : ''}</div>
-        </div>
-        <span class="bres-pct num">${p > 0 ? '−' + p + '%' : '0%'}</span>
-        <a class="bres-dl" href="${u}" download="${r.outName.replace(/"/g, '&quot;')}">Save</a>
-      </div>
-    `;
+    return `<div class="bres-row"><div class="bres-info"><div class="bres-name" title="${r.outName.replace(/"/g, '&quot;')}">${r.outName}</div><div class="bres-meta num">${fmtBytes(r.item.file.size)} → ${fmtBytes(r.blob.size)}${r.keptOriginal ? ' (original kept)' : ''}</div></div><span class="bres-pct num">${p > 0 ? '−' + p + '%' : '0%'}</span><a class="bres-dl" href="${u}" download="${r.outName.replace(/"/g, '&quot;')}">Save</a></div>`;
   }).join('');
   listEl.classList.remove('hide');
 
-  const dl = $('#dlBtn');
-  dl.href = zipUrl;
-  dl.download = `pinched-${results.length}-files.zip`;
+  const dl = $('#dlBtn'); dl.href = zipUrl; dl.download = `pinched-${results.length}-files.zip`;
   $('#dlLabel').textContent = `Download all as .zip (${fmtBytes(zipBlob.size)})`;
   showStep('s4');
 }
 
-/* Interactive Before/After Image Split Slider */
 const splitWrap = $('#splitWrap');
 function setSplitPos(pct) {
   const c = Math.max(0, Math.min(100, pct));
@@ -2928,15 +2220,8 @@ function setSplitPos(pct) {
   $('#splitKnob').style.left = c + '%';
 }
 let draggingSplit = false;
-const updateSplitFromEvent = e => {
-  const rect = splitWrap.getBoundingClientRect();
-  setSplitPos(((e.clientX - rect.left) / rect.width) * 100);
-};
-splitWrap.addEventListener('pointerdown', e => {
-  draggingSplit = true;
-  splitWrap.setPointerCapture(e.pointerId);
-  updateSplitFromEvent(e);
-});
+const updateSplitFromEvent = e => { const r = splitWrap.getBoundingClientRect(); setSplitPos(((e.clientX - r.left) / r.width) * 100); };
+splitWrap.addEventListener('pointerdown', e => { draggingSplit = true; splitWrap.setPointerCapture(e.pointerId); updateSplitFromEvent(e); });
 splitWrap.addEventListener('pointermove', e => { if (draggingSplit) updateSplitFromEvent(e); });
 splitWrap.addEventListener('pointerup', () => { draggingSplit = false; });
 splitWrap.addEventListener('pointercancel', () => { draggingSplit = false; });

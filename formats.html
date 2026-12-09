@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Supported Formats — Pinch</title>
+<meta name="description" content="Complete list of image, video, and document formats supported by Pinch.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23E8502C'/%3E%3Cpath d='M18 5.5v5.5M14.5 8.5L18 11.8l3.5-3.3' stroke='%23fff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='8' y='12.5' width='20' height='2.6' rx='1.3' fill='%23fff'/%3E%3Crect x='13.2' y='16.7' width='9.6' height='2.6' rx='1.3' fill='%23FFE0D6'/%3E%3Crect x='8' y='20.9' width='20' height='2.6' rx='1.3' fill='%23fff'/%3E%3Cpath d='M18 30.5V25M14.5 27.5L18 24.2l3.5 3.3' stroke='%23fff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f3ee;--bg-glow:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232,80,44,.07), transparent 68%);--card:#fff;--card-2:#faf8f4;--ink:#181614;--ink-2:#3f3a35;--mute:#6e675f;--line:#e6dfd6;--line-2:#d5ccc0;--acc:#e8502c;--soft:rgba(232,80,44,.09);--shadow:0 1px 2px rgba(24,20,16,.04),0 14px 36px -10px rgba(24,20,16,.08);--shadow-sm:0 1px 2px rgba(24,20,16,.05);--font:"Inter","Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11100f;--bg-glow:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(242,100,64,.10), transparent 65%);--card:#1b1917;--card-2:#23201d;--ink:#f4f0ea;--ink-2:#d7d0c7;--mute:#9a9288;--line:#2e2a26;--line-2:#3f3a34;--acc:#f26440;--soft:rgba(242,100,64,.13);--shadow:0 1px 2px rgba(0,0,0,.35),0 18px 42px -12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);--shadow-sm:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11100f;--bg-glow:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(242,100,64,.10), transparent 65%);--card:#1b1917;--card-2:#23201d;--ink:#f4f0ea;--ink-2:#d7d0c7;--mute:#9a9288;--line:#2e2a26;--line-2:#3f3a34;--acc:#f26440;--soft:rgba(242,100,64,.13);--shadow:0 1px 2px rgba(0,0,0,.35),0 18px 42px -12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);--shadow-sm:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background-color:var(--bg);background-image:var(--bg-glow);background-attachment:fixed;color:var(--ink);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+.wrap{width:100%;max-width:640px;margin:0 auto;padding:24px 18px 28px;flex:1;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:32px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:34px;height:34px;display:block;filter:drop-shadow(0 3px 8px rgba(232,80,44,.22))}
+.brand-name{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.back-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);text-decoration:none;font-size:13px;font-weight:600;box-shadow:var(--shadow-sm);transition:border-color .18s,color .18s}
+.back-pill:hover{border-color:var(--acc);color:var(--acc)}
+.theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:var(--shadow-sm)}
+.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn:hover{border-color:var(--acc);color:var(--acc);background:var(--soft)}
+h1{font-size:clamp(26px,5.5vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.12;margin:0 0 10px}
+.lead{color:var(--mute);margin:0 0 26px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:20px}
+.group{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.group:last-child{padding-bottom:0;border-bottom:0}
+.group h2{font-size:16.5px;font-weight:700;margin:0 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pill{font-family:var(--mono);font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;background:var(--card-2);border:1px solid var(--line);color:var(--ink-2)}
+.group p{margin:0;color:var(--mute);font-size:14px}
+.site-footer{margin-top:auto;padding-top:44px}
+.footer-card{border-top:1px solid var(--line);padding:22px 2px 10px}
+.footer-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.footer-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-nav a{font-size:13.5px;font-weight:500;color:var(--mute);text-decoration:none}
+.footer-nav a:hover,.footer-nav a.cur{color:var(--ink)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.footer-bottom a{color:var(--ink-2);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px}
+.footer-bottom a:hover{color:var(--acc);border-color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" title="Back to Pinch">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10.5" fill="var(--acc)"/>
+        <path d="M18 5.2v5.4M14.7 8.1L18 11.4l3.3-3.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="7.5" y="12.2" width="21" height="2.7" rx="1.35" fill="#fff"/>
+        <rect x="12.8" y="16.65" width="10.4" height="2.7" rx="1.35" fill="#FFE4DB"/>
+        <path d="M9.6 18h1.5M24.9 18h1.5" stroke="#FFD0C2" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="7.5" y="21.1" width="21" height="2.7" rx="1.35" fill="#fff"/>
+        <path d="M18 30.8v-5.4M14.7 27.9L18 24.6l3.3 3.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Pinch</span>
+    </a>
+    <div class="hdr-right">
+      <a class="back-pill" href="./">← Compress files</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark mode"></button>
+    </div>
+  </header>
+
+  <h1>Supported formats</h1>
+  <p class="lead">Single files or multi-file batches — Pinch picks the strongest quality-preserving strategy for each type.</p>
+
+  <main class="card">
+    <div class="group">
+      <h2>Images</h2>
+      <div class="pills">
+        <span class="pill">JPG / JPEG</span><span class="pill">PNG (8-bit)</span><span class="pill">WebP</span><span class="pill">AVIF</span><span class="pill">SVG</span><span class="pill">BMP</span><span class="pill">GIF</span>
+      </div>
+      <p>Export as WebP (smallest), JPG (universal), 8-bit Indexed PNG (full alpha transparency), AVIF (where browser-supported), or lossless cleaned SVG.</p>
+    </div>
+    <div class="group">
+      <h2>Videos</h2>
+      <div class="pills">
+        <span class="pill">MP4</span><span class="pill">WebM</span><span class="pill">MOV</span><span class="pill">MKV</span><span class="pill">M4V</span>
+      </div>
+      <p>Export as WebM (VP9 + Opus) or MP4 (H.264) depending on browser codec support, with optional resolution scaling, frame rate caps, and audio removal.</p>
+    </div>
+    <div class="group">
+      <h2>Documents &amp; E-Books</h2>
+      <div class="pills">
+        <span class="pill">PDF</span><span class="pill">DOCX</span><span class="pill">PPTX</span><span class="pill">XLSX</span><span class="pill">ODT</span><span class="pill">ODP</span><span class="pill">ODS</span><span class="pill">EPUB</span>
+      </div>
+      <p>Optimized in-place in their original format. Text, fonts, vector graphics, formulas, slides, and links stay 100% intact while oversized embedded media and metadata bloat are removed.</p>
+    </div>
+    <div class="group">
+      <h2>Web, Data &amp; Text Files</h2>
+      <div class="pills">
+        <span class="pill">HTML</span><span class="pill">XML</span><span class="pill">JSON</span><span class="pill">CSV</span><span class="pill">TXT</span><span class="pill">MD</span><span class="pill">ZIP</span>
+      </div>
+      <p>Clean lossless minification in-place or high-ratio lossless ZIP packaging. Any batch of 2+ files can be downloaded together as a single .zip archive.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-card">
+      <div class="footer-top">
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="how-it-works.html">How it works</a>
+          <a href="formats.html" class="cur">Supported formats</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="https://github.com/kanyinsolaogunwale/pinch" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="yr"></span> Pinch · Zero uploads, runs locally</span>
+        <span>Built by <a id="portfolioLink" href="https://github.com/kanyinsolaogunwale" target="_blank" rel="noopener noreferrer">Kanyinsola Ogunwale</a></span>
+      </div>
+    </div>
+  </footer>
+</div>
+<script>
+const root=document.documentElement,MOON='<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+document.getElementById('yr').textContent=new Date().getFullYear();
+function setT(t){root.setAttribute('data-theme',t);document.getElementById('themeBtn').innerHTML=t==='dark'?SUN:MOON;try{localStorage.setItem('pinch-theme',t)}catch{}}
+let s=null;try{s=localStorage.getItem('pinch-theme')}catch{}
+setT(s||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+document.getElementById('themeBtn').onclick=()=>setT(root.getAttribute('data-theme')==='dark'?'light':'dark');
+</script>
+</body>
+</html>
