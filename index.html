@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pinch</title>
-<meta name="description" content="Press big photos, videos, PDFs, and Office documents down to a fraction of their size right on your device — while keeping crisp quality. Zero uploads.">
+<meta name="description" content="Press big photos, videos, PDFs, and Office documents down to a fraction of their size right on your device while keeping crisp quality. Zero uploads.">
 <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11100f" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pinch">
-<meta property="og:title" content="Pinch — Press big files small. Keep the quality.">
+<meta property="og:title" content="Pinch: Press big files small. Keep every detail.">
 <meta property="og:description" content="Shrink photos, videos, PDFs, and Office documents down to a fraction of their size right on your device. 100% private, zero uploads.">
 <meta property="og:url" content="https://pinch-lime.vercel.app/">
 <meta property="og:image" content="https://pinch-lime.vercel.app/og-image.png">
@@ -20,9 +20,9 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pinch — On-device file compressor for images, videos, PDFs, and Office documents">
+<meta property="og:image:alt" content="Pinch on-device file compressor for images, videos, PDFs, and Office documents">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pinch — Press big files small. Keep the quality.">
+<meta name="twitter:title" content="Pinch: Press big files small. Keep every detail.">
 <meta name="twitter:description" content="Shrink photos, videos, PDFs, and Office documents right on your device. 100% private, zero uploads.">
 <meta name="twitter:image" content="https://pinch-lime.vercel.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,7 +55,7 @@
       </a>
 
       <div class="topbar-right">
-        <div class="privacy-tag" title="All compression runs locally in your browser — zero uploads">
+        <div class="privacy-tag" title="All compression runs locally in your browser with zero uploads">
           <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
           <span>100% Private</span>
         </div>
@@ -73,7 +73,7 @@
     <section class="landing-view" id="landingView">
       <h1 class="hero-title">Press big files small.<br>Keep every detail.</h1>
       <p class="hero-subtitle">
-        Shrink photos, videos, PDFs, and Office documents down to a fraction of their size right in your browser — no sign-up, no watermarks, and zero uploads.
+        Shrink photos, videos, PDFs, and Office documents down to a fraction of their size right in your browser with no sign-up, no watermarks, and zero uploads.
       </p>
 
       <div class="dropzone-card" id="dropCard">
@@ -138,14 +138,14 @@
             </div>
             <div class="doc-stage-name" id="docStageName"></div>
             <div class="doc-stage-sub" id="fExtra"></div>
-            <div class="doc-stage-note">100% crisp text, fonts &amp; layout preserved</div>
+            <div class="doc-stage-note"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>100% crisp text, fonts &amp; layout preserved</span></div>
           </div>
 
           <!-- Batch Queue / Results on Stage -->
           <div class="batch-stage hide" id="batchStage">
             <div class="batch-bar">
               <span id="batchSummary" class="num"></span>
-              <label class="add-more" id="addMoreWrap">+ Add files<input type="file" id="addMoreInp" multiple accept="image/*,video/*,.pdf,.docx,.pptx,.xlsx,.odt,.odp,.ods,.epub,.svg,.html,.htm,.xml,.json,.csv,.txt,.md"></label>
+              <label class="add-more" id="addMoreWrap"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Add files</span><input type="file" id="addMoreInp" multiple accept="image/*,video/*,.pdf,.docx,.pptx,.xlsx,.odt,.odp,.ods,.epub,.svg,.html,.htm,.xml,.json,.csv,.txt,.md"></label>
             </div>
             <div class="batch-list" id="batchList"></div>
           </div>
@@ -168,7 +168,10 @@
             <p class="prog-sub" id="progSub">Preparing file…</p>
             <div class="bar"><i id="pb"></i></div>
             <div class="prog-meta"><span id="progStep"></span><span id="progPct" class="num">0%</span></div>
-            <button type="button" class="btn btn-secondary btn-sm" id="cancelBtn">Cancel</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="cancelBtn">
+              <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span>Cancel</span>
+            </button>
           </div>
 
           <!-- Result: Interactive Image Before/After Split Slider -->
@@ -191,7 +194,7 @@
             <div class="res-big num" id="savedBig"></div>
             <div class="cmp-pills num">
               <span id="origSz"></span>
-              <span>→</span>
+              <svg class="ico-inline" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               <b id="newSz"></b>
             </div>
             <div class="cmp-bar"><span id="cmpFill" style="width:0%"></span></div>
@@ -218,15 +221,15 @@
           <div class="preset-stack" id="seg">
             <button type="button" class="preset-btn" data-p="small">
               <div class="preset-l"><span class="p-name">Ultra Small</span><span class="p-sub">Smallest size</span></div>
-              <div class="preset-r"><span class="sz num">—</span><span class="p-pct num"></span></div>
+              <div class="preset-r"><span class="sz num">...</span><span class="p-pct num"></span></div>
             </button>
             <button type="button" class="preset-btn sel" data-p="bal">
               <div class="preset-l"><span class="p-name">Balanced</span><span class="p-sub">Best quality ratio</span></div>
-              <div class="preset-r"><span class="sz num">—</span><span class="p-pct num"></span></div>
+              <div class="preset-r"><span class="sz num">...</span><span class="p-pct num"></span></div>
             </button>
             <button type="button" class="preset-btn" data-p="best">
               <div class="preset-l"><span class="p-name">High Quality</span><span class="p-sub">Near-lossless</span></div>
-              <div class="preset-r"><span class="sz num">—</span><span class="p-pct num"></span></div>
+              <div class="preset-r"><span class="sz num">...</span><span class="p-pct num"></span></div>
             </button>
           </div>
           <p class="helper-note" id="hint"></p>
@@ -251,7 +254,10 @@
               <svg viewBox="0 0 24 24"><path d="M12 3v6m0 0l-3-3m3 3l3-3M4 12h16M12 21v-6m0 0l-3 3m3-3l3 3"/></svg>
               <span id="goLabel">Press &amp; shrink</span>
             </button>
-            <button type="button" class="btn btn-secondary btn-full" id="backBtn">Choose another</button>
+            <button type="button" class="btn btn-secondary btn-full" id="backBtn">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Choose another</span>
+            </button>
           </div>
 
           <div class="export-actions hide" id="resultActions">
@@ -259,8 +265,14 @@
               <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span id="dlLabel">Download file</span>
             </a>
-            <button type="button" class="btn btn-secondary btn-full" id="tweakBtn">Re-compress with new settings</button>
-            <button type="button" class="btn btn-ghost btn-full" id="againBtn">Start over with new file</button>
+            <button type="button" class="btn btn-secondary btn-full" id="tweakBtn">
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>Re-compress with new settings</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-full" id="againBtn">
+              <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>Start over with new file</span>
+            </button>
           </div>
         </div>
       </aside>
@@ -284,7 +296,7 @@
           <span>Pinch</span>
         </a>
         <p class="footer-tagline">
-          Private browser-based compression for photos, videos, and large documents — your files never leave your device.
+          Private browser-based compression for photos, videos, and large documents. Your files never leave your device.
         </p>
       </div>
 
@@ -311,7 +323,9 @@
   <div class="modal-card">
     <div class="modal-header">
       <h2 class="modal-title" id="infoModalTitle">Supported formats</h2>
-      <button type="button" class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <button type="button" class="modal-close" id="closeModal" aria-label="Close">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div class="fmt-list">
       <div class="fmt-item">
@@ -341,7 +355,7 @@
     </div>
     <div class="modal-foot">
       <span>Single files or multi-file batches (.zip)</span>
-      <a href="formats.html">Full format guide →</a>
+      <a href="formats.html"><span>Full format guide</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
     </div>
   </div>
 </div>
@@ -672,7 +686,7 @@ function renderScaledCanvas(src, targetW, targetH, fillBg = null, sharpen = fals
 
 const IMG_PRESETS = {
   small: { q: 0.62, maxDim: 1440, pngColors: 112, dither: 0.72, desc: 'Very small file, crisp for web & messaging.' },
-  bal:   { q: 0.78, maxDim: 2048, pngColors: 192, dither: 0.62, desc: 'Sweet spot — huge savings with virtually indistinguishable quality.' },
+  bal:   { q: 0.78, maxDim: 2048, pngColors: 192, dither: 0.62, desc: 'Sweet spot with huge savings and virtually indistinguishable quality.' },
   best:  { q: 0.89, maxDim: 3400, pngColors: 256, dither: 0.45, desc: 'Preserves fine texture & high resolution while removing hidden bloat.' }
 };
 
@@ -873,7 +887,7 @@ function serializePdfValue(val) {
 function collectPdfRefs(val, outSet) { if (!val || typeof val !== 'object') return; if (val.__type === 'ref') { outSet.add(val.num); return; } if (val.__type === 'arr') { for (const it of val.items) collectPdfRefs(it, outSet); return; } if (val.__type === 'dict') { for (const v of val.map.values()) collectPdfRefs(v, outSet); } }
 
 const PDF_PRESETS = {
-  small: { maxPx: 1050, q: 0.56, desc: 'Maximum PDF shrink — ideal for email & uploads. Text stays 100% vector-sharp.' },
+  small: { maxPx: 1050, q: 0.56, desc: 'Maximum PDF shrink, ideal for email and uploads. Text stays 100% vector-sharp.' },
   bal:   { maxPx: 1550, q: 0.72, desc: 'Crisp print & screen quality with huge file size reduction. Text & links untouched.' },
   best:  { maxPx: 2300, q: 0.85, desc: 'High-resolution archival quality while removing uncompressed image & metadata bloat.' }
 };
@@ -1051,8 +1065,8 @@ function optimizeTextDoc(text, ext, presetKey) {
 
 /* Video Engine */
 const VID_PRESETS = {
-  small: { maxEdge: 1280, fps: 24, bpp: 0.062, fac: 0.34, abps: 64e3,  desc: 'Compact 720p max @ 24fps — tiny file, smooth playback.' },
-  bal:   { maxEdge: 1920, fps: 30, bpp: 0.085, fac: 0.56, abps: 96e3,  desc: 'Sharp up to 1080p @ 30fps — ideal for sharing & uploading.' },
+  small: { maxEdge: 1280, fps: 24, bpp: 0.062, fac: 0.34, abps: 64e3,  desc: 'Compact 720p max at 24fps for tiny files and smooth playback.' },
+  bal:   { maxEdge: 1920, fps: 30, bpp: 0.085, fac: 0.56, abps: 96e3,  desc: 'Sharp up to 1080p at 30fps, ideal for sharing and uploading.' },
   best:  { maxEdge: 2560, fps: 30, bpp: 0.125, fac: 0.82, abps: 128e3, desc: 'High bitrate & detail preservation with clean audio.' }
 };
 function calcVideoParams(file, vw, vh, dur, presetKey, opts = {}) {
@@ -1226,7 +1240,7 @@ $('#pasteBtn').onclick = async e => {
       if (imgType) { const blob = await item.getType(imgType), ext = imgType.split('/')[1].replace('jpeg', 'jpg').replace('svg+xml', 'svg'); files.push(new File([blob], `pasted-image.${ext}`, { type: imgType })); }
     }
     if (files.length) loadFiles(files);
-    else showToast('No image found on clipboard — copy one first, or press Ctrl+V / ⌘+V.');
+    else showToast('No image found on clipboard. Copy one first, or press Ctrl+V / Cmd+V.');
   } catch { showToast('Press Ctrl+V (or ⌘+V on Mac) anywhere on the page to paste directly.'); }
 };
 window.addEventListener('paste', e => {
@@ -1302,7 +1316,7 @@ async function loadFiles(fileList) {
     $('#fExtra').textContent = 'Inspecting PDF pages & embedded images…';
     try {
       const m = await inspectPDF(file); item.meta = m;
-      if (m.encrypted) { $('#fKindBadge').textContent = 'Encrypted'; $('#fKindBadge').className = 'f-tag warn'; $('#fExtra').textContent = 'Password-protected — switch to ZIP Archive or unlock first'; }
+      if (m.encrypted) { $('#fKindBadge').textContent = 'Encrypted'; $('#fKindBadge').className = 'f-tag warn'; $('#fExtra').textContent = 'Password-protected. Switch to ZIP Archive or unlock first.'; }
       else $('#fExtra').textContent = `${m.pages || '?'} page${m.pages === 1 ? '' : 's'} · ${m.images} embedded image${m.images === 1 ? '' : 's'} (${fmtBytes(m.imageBytes)})`;
     } catch { $('#fExtra').textContent = 'PDF ready for optimization'; }
   } else if (info.kind === 'office') {
@@ -1323,7 +1337,7 @@ function renderBatchList() {
       <span class="batch-kind">${x.info.ext.toUpperCase().slice(0, 4)}</span>
       <span class="batch-name" title="${x.file.name.replace(/"/g, '&quot;')}">${x.file.name}</span>
       <span class="batch-sz num">${fmtBytes(x.file.size)}</span>
-      <button type="button" class="batch-rm" data-rm="${idx}" aria-label="Remove file">×</button>
+      <button type="button" class="batch-rm" data-rm="${idx}" aria-label="Remove file"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
   `).join('');
 }
@@ -1406,7 +1420,7 @@ function updateHint() {
   const { info } = state.files[0];
   if (state.fmtId === 'zip') $('#hint').textContent = 'Packages the file into a tightly deflated lossless .zip archive.';
   else if (info.kind === 'image') $('#hint').textContent = IMG_PRESETS[state.preset].desc + (state.fmtId === 'png' ? ' Uses 8-bit palette quantization with full alpha.' : '');
-  else if (info.kind === 'svg') $('#hint').textContent = state.fmtId === 'svg' ? 'Removes editor metadata, comments, and excess precision — 100% vector.' : IMG_PRESETS[state.preset].desc;
+  else if (info.kind === 'svg') $('#hint').textContent = state.fmtId === 'svg' ? 'Removes editor metadata, comments, and excess precision while staying 100% vector.' : IMG_PRESETS[state.preset].desc;
   else if (info.kind === 'video') $('#hint').textContent = VID_PRESETS[state.preset].desc + ' Encodes locally in real time.';
   else if (info.kind === 'pdf') $('#hint').textContent = PDF_PRESETS[state.preset].desc;
   else if (info.kind === 'office') $('#hint').textContent = 'Optimizes embedded photos & PNG graphics while keeping all text, slides, and formulas intact.';
@@ -1447,7 +1461,7 @@ async function runEstimates() {
       szEl.textContent = (state.cache[k] ? '' : '~') + fmtBytes(est);
       const pct = Math.round((1 - est / file.size) * 100);
       pctEl.textContent = pct > 0 ? `−${pct}%` : 'Compact';
-    } else { szEl.textContent = '—'; pctEl.textContent = ''; }
+    } else { szEl.textContent = '...'; pctEl.textContent = ''; }
   }
 }
 
@@ -1479,7 +1493,7 @@ async function compressOneItem(item, presetKey, explicitFmtId, opts, onProgress,
     onProgress(0.25, 'Compressing into ZIP archive…');
     const raw = new Uint8Array(await file.arrayBuffer()); checkCancel();
     const zipped = await buildZip([{ name: file.name, data: raw }]); onProgress(1, 'Done');
-    return { blob: new Blob([zipped], { type: 'application/zip' }), outName: file.name + '.zip', outLabel: 'ZIP', kind: 'doc', details: ['Lossless Deflate ZIP archive — 100% bit-exact original file inside'] };
+    return { blob: new Blob([zipped], { type: 'application/zip' }), outName: file.name + '.zip', outLabel: 'ZIP', kind: 'doc', details: ['Lossless Deflate ZIP archive with 100% bit-exact original file inside'] };
   }
   const baseName = file.name.replace(/\.[^.]+$/, '');
   if (info.kind === 'image' || (info.kind === 'svg' && fmtId !== 'svg')) {
@@ -1555,10 +1569,10 @@ function showSingleResult(item, res) {
   const origSize = item.file.size, newSize = res.blob.size, savedBytes = origSize - newSize, pct = Math.round((1 - newSize / origSize) * 100);
 
   $('#inspPct').textContent = pct > 0 ? `${pct}% smaller` : 'Compact';
-  $('#inspSz').textContent = `${fmtBytes(origSize)} → ${fmtBytes(newSize)}`;
-  $('#fm').textContent = `${fmtBytes(origSize)} → ${fmtBytes(newSize)}`;
+  $('#inspSz').innerHTML = `<span>${fmtBytes(origSize)}</span><svg class="ico-inline" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span>${fmtBytes(newSize)}</span>`;
+  $('#fm').innerHTML = `<span>${fmtBytes(origSize)}</span><svg class="ico-inline" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span>${fmtBytes(newSize)}</span>`;
 
-  const warnEl = $('#resWarn'), warnMsg = res.warn || (pct <= 0 ? 'Already tightly compressed — try Ultra Small, WebP, or ZIP.' : '');
+  const warnEl = $('#resWarn'), warnMsg = res.warn || (pct <= 0 ? 'Already tightly compressed. Try Ultra Small, WebP, or ZIP.' : '');
   warnEl.textContent = warnMsg; warnEl.classList.toggle('hide', !warnMsg);
 
   if (res.kind === 'image' && state.previewUrl) {
@@ -1589,14 +1603,14 @@ function showBatchResult(results, zipBlob, totalOrig, totalNew) {
   const zipUrl = URL.createObjectURL(zipBlob); state.resultUrls.push(zipUrl);
   const pct = Math.max(0, Math.round((1 - totalNew / totalOrig) * 100));
   $('#inspPct').textContent = pct > 0 ? `${pct}% smaller` : 'Complete';
-  $('#inspSz').textContent = `${fmtBytes(totalOrig)} → ${fmtBytes(totalNew)}`;
-  $('#fm').textContent = `${fmtBytes(totalOrig)} → ${fmtBytes(totalNew)}`;
+  $('#inspSz').innerHTML = `<span>${fmtBytes(totalOrig)}</span><svg class="ico-inline" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span>${fmtBytes(totalNew)}</span>`;
+  $('#fm').innerHTML = `<span>${fmtBytes(totalOrig)}</span><svg class="ico-inline" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span>${fmtBytes(totalNew)}</span>`;
   $('#addMoreWrap').classList.add('hide');
   $('#batchSummary').textContent = `${results.length} files compressed · saved ${fmtBytes(Math.max(0, totalOrig - totalNew))}`;
   $('#batchList').innerHTML = results.map(r => {
     const u = URL.createObjectURL(r.blob); state.resultUrls.push(u);
     const p = Math.round((1 - r.blob.size / r.item.file.size) * 100);
-    return `<div class="batch-item"><span class="batch-kind">${r.item.info.ext.toUpperCase().slice(0, 4)}</span><span class="batch-name" title="${r.outName.replace(/"/g, '&quot;')}">${r.outName}</span><span class="batch-sz num">${fmtBytes(r.blob.size)}</span><span class="batch-pct num">${p > 0 ? '−' + p + '%' : '0%'}</span><a class="bres-dl" href="${u}" download="${r.outName.replace(/"/g, '&quot;')}">Save</a></div>`;
+    return `<div class="batch-item"><span class="batch-kind">${r.item.info.ext.toUpperCase().slice(0, 4)}</span><span class="batch-name" title="${r.outName.replace(/"/g, '&quot;')}">${r.outName}</span><span class="batch-sz num">${fmtBytes(r.blob.size)}</span><span class="batch-pct num">${p > 0 ? '−' + p + '%' : '0%'}</span><a class="bres-dl" href="${u}" download="${r.outName.replace(/"/g, '&quot;')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Save</span></a></div>`;
   }).join('');
   setStagePane('batchStage');
 
