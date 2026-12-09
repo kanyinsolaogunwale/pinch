@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pinch</title>
 <meta name="description" content="Complete list of image, video, and document formats supported by Pinch.">
-<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11100f" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
@@ -20,112 +20,81 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pinch-lime.vercel.app/og-image.png">
-<style>
-:root{--bg:#f6f3ee;--bg-glow:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232,80,44,.07), transparent 68%);--card:#fff;--card-2:#faf8f4;--ink:#181614;--ink-2:#3f3a35;--mute:#6e675f;--line:#e6dfd6;--line-2:#d5ccc0;--acc:#e8502c;--soft:rgba(232,80,44,.09);--shadow:0 1px 2px rgba(24,20,16,.04),0 14px 36px -10px rgba(24,20,16,.08);--shadow-sm:0 1px 2px rgba(24,20,16,.05);--font:"Inter","Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11100f;--bg-glow:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(242,100,64,.10), transparent 65%);--card:#1b1917;--card-2:#23201d;--ink:#f4f0ea;--ink-2:#d7d0c7;--mute:#9a9288;--line:#2e2a26;--line-2:#3f3a34;--acc:#f26440;--soft:rgba(242,100,64,.13);--shadow:0 1px 2px rgba(0,0,0,.35),0 18px 42px -12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);--shadow-sm:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#11100f;--bg-glow:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(242,100,64,.10), transparent 65%);--card:#1b1917;--card-2:#23201d;--ink:#f4f0ea;--ink-2:#d7d0c7;--mute:#9a9288;--line:#2e2a26;--line-2:#3f3a34;--acc:#f26440;--soft:rgba(242,100,64,.13);--shadow:0 1px 2px rgba(0,0,0,.35),0 18px 42px -12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);--shadow-sm:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background-color:var(--bg);background-image:var(--bg-glow);background-attachment:fixed;color:var(--ink);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
-.wrap{width:100%;max-width:640px;margin:0 auto;padding:24px 18px 28px;flex:1;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:32px}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand-mark{width:34px;height:34px;display:block;filter:drop-shadow(0 3px 8px rgba(232,80,44,.22))}
-.brand-name{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1}
-.hdr-right{display:flex;align-items:center;gap:10px}
-.back-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);text-decoration:none;font-size:13px;font-weight:600;box-shadow:var(--shadow-sm);transition:border-color .18s,color .18s}
-.back-pill:hover{border-color:var(--acc);color:var(--acc)}
-.theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:var(--shadow-sm)}
-.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.theme-btn:hover{border-color:var(--acc);color:var(--acc);background:var(--soft)}
-h1{font-size:clamp(26px,5.5vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.12;margin:0 0 10px}
-.lead{color:var(--mute);margin:0 0 26px;font-size:15.5px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:20px}
-.group{padding-bottom:18px;border-bottom:1px solid var(--line)}
-.group:last-child{padding-bottom:0;border-bottom:0}
-.group h2{font-size:16.5px;font-weight:700;margin:0 0 8px}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.pill{font-family:var(--mono);font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;background:var(--card-2);border:1px solid var(--line);color:var(--ink-2)}
-.group p{margin:0;color:var(--mute);font-size:14px}
-.site-footer{margin-top:auto;padding-top:44px}
-.footer-card{border-top:1px solid var(--line);padding:22px 2px 10px}
-.footer-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.footer-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.footer-nav a{font-size:13.5px;font-weight:500;color:var(--mute);text-decoration:none}
-.footer-nav a:hover,.footer-nav a.cur{color:var(--ink)}
-.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
-.footer-bottom a{color:var(--ink-2);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px}
-.footer-bottom a:hover{color:var(--acc);border-color:var(--acc)}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="./" title="Back to Pinch">
-      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
-        <rect width="36" height="36" rx="10.5" fill="var(--acc)"/>
-        <path d="M18 5.2v5.4M14.7 8.1L18 11.4l3.3-3.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="7.5" y="12.2" width="21" height="2.7" rx="1.35" fill="#fff"/>
-        <rect x="12.8" y="16.65" width="10.4" height="2.7" rx="1.35" fill="#FFE4DB"/>
-        <path d="M9.6 18h1.5M24.9 18h1.5" stroke="#FFD0C2" stroke-width="1.6" stroke-linecap="round"/>
-        <rect x="7.5" y="21.1" width="21" height="2.7" rx="1.35" fill="#fff"/>
-        <path d="M18 30.8v-5.4M14.7 27.9L18 24.6l3.3 3.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="brand-name">Pinch</span>
-    </a>
-    <div class="hdr-right">
-      <a class="back-pill" href="./">← Compress files</a>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark mode"></button>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand" aria-label="Pinch Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--accent)"/><path d="M18 5.2v5.4M14.7 8.1L18 11.4l3.3-3.3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="7.5" y="12.2" width="21" height="2.7" rx="1.35" fill="#fff"/><rect x="12.8" y="16.65" width="10.4" height="2.7" rx="1.35" fill="#FFE4DB"/><path d="M9.6 18h1.5M24.9 18h1.5" stroke="#FFD0C2" stroke-width="1.6" stroke-linecap="round"/><rect x="7.5" y="21.1" width="21" height="2.7" rx="1.35" fill="#fff"/><path d="M18 30.8v-5.4M14.7 27.9L18 24.6l3.3 3.3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Pinch</span>
+      </a>
+      <div class="topbar-right">
+        <a href="./" class="btn btn-secondary btn-sm">← Back to Pinch</a>
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle light and dark mode"></button>
+      </div>
     </div>
   </header>
 
-  <h1>Supported formats</h1>
-  <p class="lead">Single files or multi-file batches — Pinch picks the strongest quality-preserving strategy for each type.</p>
+  <main class="main-content">
+    <article class="doc-page">
+      <h1 class="doc-title">Supported Formats</h1>
+      <p class="doc-lead">Single files or multi-file batches — Pinch picks the strongest quality-preserving strategy for each format.</p>
 
-  <main class="card">
-    <div class="group">
-      <h2>Images</h2>
-      <div class="pills">
-        <span class="pill">JPG / JPEG</span><span class="pill">PNG (8-bit)</span><span class="pill">WebP</span><span class="pill">AVIF</span><span class="pill">SVG</span><span class="pill">BMP</span><span class="pill">GIF</span>
-      </div>
-      <p>Export as WebP (smallest), JPG (universal), 8-bit Indexed PNG (full alpha transparency), AVIF (where browser-supported), or lossless cleaned SVG.</p>
-    </div>
-    <div class="group">
-      <h2>Videos</h2>
-      <div class="pills">
-        <span class="pill">MP4</span><span class="pill">WebM</span><span class="pill">MOV</span><span class="pill">MKV</span><span class="pill">M4V</span>
-      </div>
-      <p>Export as WebM (VP9 + Opus) or MP4 (H.264) depending on browser codec support, with optional resolution scaling, frame rate caps, and audio removal.</p>
-    </div>
-    <div class="group">
-      <h2>Documents &amp; E-Books</h2>
-      <div class="pills">
-        <span class="pill">PDF</span><span class="pill">DOCX</span><span class="pill">PPTX</span><span class="pill">XLSX</span><span class="pill">ODT</span><span class="pill">ODP</span><span class="pill">ODS</span><span class="pill">EPUB</span>
-      </div>
-      <p>Optimized in-place in their original format. Text, fonts, vector graphics, formulas, slides, and links stay 100% intact while oversized embedded media and metadata bloat are removed.</p>
-    </div>
-    <div class="group">
-      <h2>Web, Data &amp; Text Files</h2>
-      <div class="pills">
-        <span class="pill">HTML</span><span class="pill">XML</span><span class="pill">JSON</span><span class="pill">CSV</span><span class="pill">TXT</span><span class="pill">MD</span><span class="pill">ZIP</span>
-      </div>
-      <p>Clean lossless minification in-place or high-ratio lossless ZIP packaging. Any batch of 2+ files can be downloaded together as a single .zip archive.</p>
-    </div>
+      <section class="doc-section">
+        <h2>Images</h2>
+        <div class="fmt-pills">
+          <span class="fmt-pill">JPG / JPEG</span><span class="fmt-pill">PNG (8-bit)</span><span class="fmt-pill">WebP</span><span class="fmt-pill">AVIF</span><span class="fmt-pill">SVG</span><span class="fmt-pill">BMP</span><span class="fmt-pill">GIF</span>
+        </div>
+        <p>Export as WebP (smallest), JPG (universal), 8-bit Indexed PNG (full alpha transparency), AVIF (where browser-supported), or lossless cleaned SVG.</p>
+      </section>
+      <section class="doc-section">
+        <h2>Videos</h2>
+        <div class="fmt-pills">
+          <span class="fmt-pill">MP4</span><span class="fmt-pill">WebM</span><span class="fmt-pill">MOV</span><span class="fmt-pill">MKV</span><span class="fmt-pill">M4V</span>
+        </div>
+        <p>Export as WebM (VP9 + Opus) or MP4 (H.264) depending on browser codec support, with resolution scaling, frame rate caps, and optional audio removal.</p>
+      </section>
+      <section class="doc-section">
+        <h2>Documents &amp; E-Books</h2>
+        <div class="fmt-pills">
+          <span class="fmt-pill">PDF</span><span class="fmt-pill">DOCX</span><span class="fmt-pill">PPTX</span><span class="fmt-pill">XLSX</span><span class="fmt-pill">ODT</span><span class="fmt-pill">ODP</span><span class="fmt-pill">ODS</span><span class="fmt-pill">EPUB</span>
+        </div>
+        <p>Optimized in-place in their original format. Text, fonts, vector graphics, formulas, slides, and links stay 100% intact while oversized embedded media and metadata bloat are removed.</p>
+      </section>
+      <section class="doc-section">
+        <h2>Web, Data &amp; Text Files</h2>
+        <div class="fmt-pills">
+          <span class="fmt-pill">HTML</span><span class="fmt-pill">XML</span><span class="fmt-pill">JSON</span><span class="fmt-pill">CSV</span><span class="fmt-pill">TXT</span><span class="fmt-pill">MD</span><span class="fmt-pill">ZIP</span>
+        </div>
+        <p>Clean lossless minification in-place or high-ratio lossless ZIP packaging. Any batch of 2+ files can be downloaded together as a single <code>.zip</code> archive.</p>
+      </section>
+    </article>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-card">
-      <div class="footer-top">
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="how-it-works.html">How it works</a>
-          <a href="formats.html" class="cur">Supported formats</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="https://github.com/kanyinsolaogunwale/pinch" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </nav>
+    <div class="footer-main">
+      <div class="footer-brand-block">
+        <a href="./" class="brand" aria-label="Pinch Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--accent)"/><path d="M18 5.2v5.4M14.7 8.1L18 11.4l3.3-3.3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="7.5" y="12.2" width="21" height="2.7" rx="1.35" fill="#fff"/><rect x="12.8" y="16.65" width="10.4" height="2.7" rx="1.35" fill="#FFE4DB"/><path d="M9.6 18h1.5M24.9 18h1.5" stroke="#FFD0C2" stroke-width="1.6" stroke-linecap="round"/><rect x="7.5" y="21.1" width="21" height="2.7" rx="1.35" fill="#fff"/><path d="M18 30.8v-5.4M14.7 27.9L18 24.6l3.3 3.3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Pinch</span>
+        </a>
+        <p class="footer-tagline">Private browser-based compression for photos, videos, and large documents — your files never leave your device.</p>
       </div>
-      <div class="footer-bottom">
-        <span>© <span id="yr"></span> Pinch · Zero uploads, runs locally</span>
-        <span>Built by <a id="portfolioLink" href="https://kanyinsolaogunwale.vercel.app/" target="_blank" rel="noopener noreferrer">Kanyinsola Ogunwale</a></span>
-      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="how-it-works.html" class="footer-link">How It Works</a>
+        <a href="formats.html" class="footer-link is-current">Supported Formats</a>
+        <a href="privacy.html" class="footer-link">Privacy Policy</a>
+        <a href="terms.html" class="footer-link">Terms of Use</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr"></span> Pinch. All rights reserved.</span>
+      <span class="footer-credit">Built by <a href="https://kanyinsolaogunwale.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Kanyinsola Ogunwale</a></span>
     </div>
   </footer>
 </div>
